@@ -44,8 +44,8 @@ $('#pinos').addEventListener('click',e=>{const b=e.target.closest('button');if(b
   return`<svg class="${v?'v':'h'}" viewBox="${v?'0 0 270 1220':'0 0 1200 262'}">${o}</svg>`};
  $('#dia').innerHTML=faz(0)+faz(1)}
 
-const CORES=['hw','nb','rede','lin','win','imp'];
-$('#nome').innerHTML=[...'Pinout'].map((l,i)=>`<span data-a="${CORES[i]}">${l}</span>`).join('');
+const CORES=['hw','nb','rede','lin','win'];
+$('#nome').innerHTML=[...'Keyed'].map((l,i)=>`<span data-a="${CORES[i]}">${l}</span>`).join('');
 $('#pe-areas').innerHTML=Object.entries(AREAS).map(([k,[n]])=>`<a href="#area-${k}">${n}</a>`).join('');
 const cf=PROBLEMAS.filter(p=>p.fonte).length;
 $('#origem').textContent=`${cf} dos ${PROBLEMAS.length} problemas trazem o link de uma página oficial, do fabricante ou da documentação do sistema sobre o assunto. Os outros ${PROBLEMAS.length-cf} são prática geral de manutenção e avisam isso na própria página.`;
@@ -68,7 +68,7 @@ function rota(){
  const id=decodeURIComponent(location.hash.slice(1)),p=P[id];
  if(p&&!atual)rolagem=scrollY;
  casa.hidden=!!p;det.hidden=!p;sug.hidden=true;
- document.title=p?p.titulo+' | Pinout':'Pinout: conserte seu PC';
+ document.title=p?p.titulo+' | Keyed':'Keyed: conserte seu PC';
  if(p){detalhe(p);scrollTo(0,0);det.focus({preventScroll:true})}
  else{const volta=atual&&P[atual];atual=null;if(volta&&id==='area-'+volta.area&&rolagem>innerHeight){scrollTo(0,rolagem);return}document.getElementById(id)?.scrollIntoView();if(id==='inicio')scrollTo(0,0)}
  atual=p?id:null;

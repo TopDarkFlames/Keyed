@@ -1,18 +1,18 @@
-<a href="https://topdarkflames.github.io/pinout/"><img src="docs/capa.webp" alt="Pinout. Conserte seu PC pelo sintoma: 136 problemas de computador, notebook, Windows, Linux, rede e impressora, em passos curtos e desenhados." width="100%"></a>
+<a href="https://topdarkflames.github.io/keyed/"><img src="docs/capa.webp" alt="Keyed. Conserte seu PC pelo sintoma: 136 problemas de computador, notebook, Windows, Linux, rede e impressora, em passos curtos e desenhados." width="100%"></a>
 
-# Pinout
+# Keyed
 
-Pinout é o mapa que mostra o que cada pino de um conector faz. Este site é um mapa de defeitos: você diz o que o PC está fazendo de errado e chega aos testes certos, na ordem certa. É gratuito, em português e não pede cadastro.
+*Keyed* é o conector que só encaixa de um jeito. A ideia aqui é a mesma: cada sintoma leva aos testes certos, na ordem certa. É gratuito, em português e não pede cadastro.
 
-**[Abrir o Pinout](https://topdarkflames.github.io/pinout/)**
+**[Abrir o Keyed](https://topdarkflames.github.io/keyed/)**
 
 <p>
-<a href="https://topdarkflames.github.io/pinout/#area-hw"><img src="docs/pino-hw.png" alt="PC e peças" width="15.6%"></a>
-<a href="https://topdarkflames.github.io/pinout/#area-nb"><img src="docs/pino-nb.png" alt="Notebook" width="15.6%"></a>
-<a href="https://topdarkflames.github.io/pinout/#area-win"><img src="docs/pino-win.png" alt="Windows" width="15.6%"></a>
-<a href="https://topdarkflames.github.io/pinout/#area-lin"><img src="docs/pino-lin.png" alt="Linux" width="15.6%"></a>
-<a href="https://topdarkflames.github.io/pinout/#area-rede"><img src="docs/pino-rede.png" alt="Rede" width="15.6%"></a>
-<a href="https://topdarkflames.github.io/pinout/#area-imp"><img src="docs/pino-imp.png" alt="Impressora" width="15.6%"></a>
+<a href="https://topdarkflames.github.io/keyed/#area-hw"><img src="docs/pino-hw.png" alt="PC e peças" width="15.6%"></a>
+<a href="https://topdarkflames.github.io/keyed/#area-nb"><img src="docs/pino-nb.png" alt="Notebook" width="15.6%"></a>
+<a href="https://topdarkflames.github.io/keyed/#area-win"><img src="docs/pino-win.png" alt="Windows" width="15.6%"></a>
+<a href="https://topdarkflames.github.io/keyed/#area-lin"><img src="docs/pino-lin.png" alt="Linux" width="15.6%"></a>
+<a href="https://topdarkflames.github.io/keyed/#area-rede"><img src="docs/pino-rede.png" alt="Rede" width="15.6%"></a>
+<a href="https://topdarkflames.github.io/keyed/#area-imp"><img src="docs/pino-imp.png" alt="Impressora" width="15.6%"></a>
 </p>
 
 | Área | Problemas | Exemplos |
@@ -38,14 +38,14 @@ Cada problema traz as causas, os passos para marcar, um desenho da ação e o qu
 
 ## De onde vêm as soluções
 
-106 dos 136 problemas têm link para uma página da Microsoft, de um fabricante ou da documentação do sistema sobre o assunto. Os outros 30 são prática geral de manutenção, e a própria página avisa. Achou um erro? [Abra uma issue](https://github.com/TopDarkFlames/pinout/issues).
+106 dos 136 problemas têm link para uma página da Microsoft, de um fabricante ou da documentação do sistema sobre o assunto. Os outros 30 são prática geral de manutenção, e a própria página avisa. Achou um erro? [Abra uma issue](https://github.com/TopDarkFlames/keyed/issues).
 
 ## Rodar no seu computador
 
 HTML, CSS e JavaScript puros, sem dependências nem etapa de build.
 
-- `git clone https://github.com/TopDarkFlames/pinout.git` → baixa o projeto
-- `cd pinout` → entra na pasta
+- `git clone https://github.com/TopDarkFlames/keyed.git` → baixa o projeto
+- `cd keyed` → entra na pasta
 - Abra o `index.html` no navegador
 
 | Arquivo | O que tem |
