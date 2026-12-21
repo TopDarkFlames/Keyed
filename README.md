@@ -53,6 +53,7 @@ Plain HTML, CSS and JavaScript, with no dependencies and no build step.
 | `index.html` | Page structure |
 | `estilo.css` | Styles, built on the chamfered pin of an ATX connector |
 | `app.js` | Search, symptom picker and problem pages |
+| `entrada.js` | Pixel art intro, drawn in code on a small canvas |
 | `dados.js` | The 136 problems, sources and image descriptions |
 | `img/` | 39 illustrations drawn in GIMP |
 | `foto/` | Openly licensed photos, credited below |
