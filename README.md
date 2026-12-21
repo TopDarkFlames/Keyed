@@ -1,18 +1,18 @@
-<a href="https://topdarkflames.github.io/keyed/"><img src="docs/capa.webp" alt="Keyed. Fix your PC by symptom: 136 PC, laptop, Windows, Linux, network and printer problems, in short illustrated steps." width="100%"></a>
+<a href="https://topdarkflames.github.io/Keyed/"><img src="docs/capa.webp" alt="Keyed. Fix your PC by symptom: 136 PC, laptop, Windows, Linux, network and printer problems, in short illustrated steps." width="100%"></a>
 
 # Keyed
 
 A *keyed* connector only fits one way. Same idea here: each symptom leads to the right tests, in the right order. The site is free, needs no account and is written in Brazilian Portuguese.
 
-**[Open Keyed](https://topdarkflames.github.io/keyed/)**
+**[Open Keyed](https://topdarkflames.github.io/Keyed/)**
 
 <p>
-<a href="https://topdarkflames.github.io/keyed/#area-hw"><img src="docs/pino-hw.png" alt="PC parts" width="15.6%"></a>
-<a href="https://topdarkflames.github.io/keyed/#area-nb"><img src="docs/pino-nb.png" alt="Laptop" width="15.6%"></a>
-<a href="https://topdarkflames.github.io/keyed/#area-win"><img src="docs/pino-win.png" alt="Windows" width="15.6%"></a>
-<a href="https://topdarkflames.github.io/keyed/#area-lin"><img src="docs/pino-lin.png" alt="Linux" width="15.6%"></a>
-<a href="https://topdarkflames.github.io/keyed/#area-rede"><img src="docs/pino-rede.png" alt="Network" width="15.6%"></a>
-<a href="https://topdarkflames.github.io/keyed/#area-imp"><img src="docs/pino-imp.png" alt="Printer" width="15.6%"></a>
+<a href="https://topdarkflames.github.io/Keyed/#area-hw"><img src="docs/pino-hw.png" alt="PC parts" width="15.6%"></a>
+<a href="https://topdarkflames.github.io/Keyed/#area-nb"><img src="docs/pino-nb.png" alt="Laptop" width="15.6%"></a>
+<a href="https://topdarkflames.github.io/Keyed/#area-win"><img src="docs/pino-win.png" alt="Windows" width="15.6%"></a>
+<a href="https://topdarkflames.github.io/Keyed/#area-lin"><img src="docs/pino-lin.png" alt="Linux" width="15.6%"></a>
+<a href="https://topdarkflames.github.io/Keyed/#area-rede"><img src="docs/pino-rede.png" alt="Network" width="15.6%"></a>
+<a href="https://topdarkflames.github.io/Keyed/#area-imp"><img src="docs/pino-imp.png" alt="Printer" width="15.6%"></a>
 </p>
 
 | Area | Problems | Examples |
@@ -38,14 +38,14 @@ Every problem has its common causes, steps you can tick off, a drawing of the ac
 
 ## Where the fixes come from
 
-106 of the 136 problems link to a page on the subject from Microsoft, a manufacturer or the system's own documentation. The other 30 are general repair practice, and their pages say so. Found a mistake? [Open an issue](https://github.com/TopDarkFlames/keyed/issues).
+106 of the 136 problems link to a page on the subject from Microsoft, a manufacturer or the system's own documentation. The other 30 are general repair practice, and their pages say so. Found a mistake? [Open an issue](https://github.com/TopDarkFlames/Keyed/issues).
 
 ## Run it locally
 
 Plain HTML, CSS and JavaScript, with no dependencies and no build step.
 
-- `git clone https://github.com/TopDarkFlames/keyed.git` → downloads the project
-- `cd keyed` → enters the folder
+- `git clone https://github.com/TopDarkFlames/Keyed.git` → downloads the project
+- `cd Keyed` → enters the folder
 - Open `index.html` in your browser
 
 | File | What it holds |
