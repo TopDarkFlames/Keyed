@@ -78,9 +78,17 @@ Copy a block from `PROBLEMAS` in `dados.js`. The `id` becomes the page link.
 }
 ```
 
+## License
+
+- **Code, text and illustrations:** [MIT](LICENSE).
+- **Photos in `foto/`:** not covered by MIT. Each one keeps its own license, listed below.
+- **`docs/capa.webp` and `docs/social.jpg`:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), because they include the connector photo.
+
+Windows, Linux, NVIDIA and other names belong to their owners. This project is not affiliated with or endorsed by them.
+
 ## Photo credits
 
-Photos were resized and cropped. The cover and the social image use the connector photo and share its license, CC BY-SA 4.0.
+Photos were resized and cropped.
 
 - [ATX Power connectors](https://commons.wikimedia.org/w/index.php?curid=85446203), Dmitry Makeev, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - [Four SDRAM DIMM slots](https://commons.wikimedia.org/w/index.php?curid=88867821), Project Kei, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
