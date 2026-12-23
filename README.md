@@ -1,4 +1,4 @@
-<a href="https://topdarkflames.github.io/Keyed/"><img src="docs/capa.webp" alt="Keyed. Fix your PC by symptom: 136 PC, laptop, Windows, Linux, network and printer problems, in short illustrated steps." width="100%"></a>
+<a href="https://topdarkflames.github.io/Keyed/"><img src="docs/capa.webp" alt="Keyed. Fix your PC by symptom. A pixel art PC on a workbench acts out each fault: dead, beeping, no signal, blue screen, slow." width="100%"></a>
 
 # Keyed
 
@@ -26,15 +26,19 @@ A *keyed* connector only fits one way. Same idea here: each symptom leads to the
 
 ## Start with what you see
 
-Pick the pin that matches your case, or search by symptom or error code.
+Open the workbench drawer that matches your case and the PC acts out the fault. Or search by symptom or error code.
 
-<img src="docs/sintomas.webp" alt="A connector with eight pins, each one a symptom. The blue screen pin is lit and the first test shows next to it." width="100%">
+<img src="docs/sintomas.webp" alt="A workbench with eight drawers, each one a symptom. The blue screen drawer is open, the PC shows a blue screen and the first test sits below." width="100%">
 
 ## One test at a time
 
-Every problem has its common causes, steps you can tick off, a drawing of the action, and many say what to try if nothing works. Every command says what it does and has a copy button.
+Every problem has its common causes, steps you can tick off, animated drawings of the action, and many say what to try if nothing works. Every command says what it does and has a copy button.
 
-<img src="docs/passos.webp" alt="The page for an overheating processor, with two steps ticked in yellow and the drawings beside them." width="100%">
+<img src="docs/passos.webp" alt="The page for an overheating processor, with two steps ticked, a battery filling up as steps are done, and the drawings beside them." width="100%">
+
+## All pixel art, all code
+
+There are no image files on the site. `arte.js` draws the workbench, six worlds (one per area) and 39 repair drawings on small canvases scaled up without smoothing, at 12 frames per second and only while they are on screen. Visitors who ask for reduced motion get still frames.
 
 ## Where the fixes come from
 
@@ -51,12 +55,12 @@ Plain HTML, CSS and JavaScript, with no dependencies and no build step.
 | File | What it holds |
 | :-- | :-- |
 | `index.html` | Page structure |
-| `estilo.css` | Styles, built on the chamfered pin of an ATX connector |
+| `estilo.css` | Styles: 4 px frames with notched corners, no curves or gradients |
+| `arte.js` | Every drawing and scene, and the animation loop |
 | `app.js` | Search, symptom picker and problem pages |
-| `entrada.js` | Pixel art intro, drawn in code on a small canvas |
+| `entrada.js` | Pixel art intro |
 | `dados.js` | The 136 problems, sources and image descriptions |
-| `img/` | 39 illustrations drawn in GIMP |
-| `foto/` | Openly licensed photos, credited below |
+| `fontes/` | Pixel fonts, hosted with the site |
 | `docs/` | Images for this README |
 
 ## Add a problem
@@ -68,7 +72,7 @@ Copy a block from `PROBLEMAS` in `dados.js`. The `id` becomes the page link.
   "area": "hw",                       // hw, nb, win, lin, rede or imp
   "id": "nao-liga",
   "titulo": "PC não liga e não dá nenhum sinal",   // title
-  "img": ["forca"],                   // file name in img/
+  "img": ["forca"],                   // drawing name in DESENHOS, arte.js
   "fonte": "intelnb",                 // key in FONTES, or "" if there is no source
   "sintoma": "Aperta o botão e nada acontece",     // symptom
   "causas": ["Tomada", "Cabo"],       // causes
@@ -81,21 +85,9 @@ Copy a block from `PROBLEMAS` in `dados.js`. The `id` becomes the page link.
 
 ## License
 
-- **Code, text and illustrations:** [MIT](LICENSE).
-- **Photos in `foto/`:** not covered by MIT. Each one keeps its own license, listed below.
-- **`docs/capa.webp` and `docs/social.jpg`:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), because they include the connector photo.
+- **Code, text and pixel art:** [MIT](LICENSE).
+- **Fonts in `fontes/`:** Jersey, VT323 and Tiny5, under the [SIL Open Font License](fontes/OFL.txt).
 
 Windows, Linux, NVIDIA and other names belong to their owners. This project is not affiliated with or endorsed by them.
-
-## Photo credits
-
-Photos were resized and cropped.
-
-- [ATX Power connectors](https://commons.wikimedia.org/w/index.php?curid=85446203), Dmitry Makeev, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
-- [Four SDRAM DIMM slots](https://commons.wikimedia.org/w/index.php?curid=88867821), Project Kei, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
-- [Cpu Under Macro](https://commons.wikimedia.org/w/index.php?curid=71320725), Igal Marcelo Zimmt, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
-- [Patch cable with RJ45 connector](https://commons.wikimedia.org/wiki/File:Patch_cable_with_RJ45_connector.jpg), www.heimnetzwerke.net, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- [Servicing Old Laptop](https://www.flickr.com/photos/155403590@N07/32140335197), dejankrsmanovic, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
-- [Computer motherboard close up](https://www.rawpixel.com/image/6025438/photo-image-public-domain-technology-computer), rawpixel, CC0
 
 Made by [TopDarkFlames](https://topdarkflames.github.io/).

@@ -3,36 +3,36 @@
 <head>
 <meta charset="utf-8">
 <title>Keyed: conserte seu PC</title>
-<meta name="claude:search" content="Guia gratuito em português para resolver problemas de PC, notebook, Windows, Linux, rede e impressora. A pessoa busca o sintoma ou escolhe um pino de um conector ATX gigante e segue passos marcáveis, com ilustrações e comandos explicados. Visual amarelo e preto, tipo manual técnico. Manual de manutenção, solução de problemas, suporte técnico.">
+<meta name="claude:search" content="Guia gratuito em português para resolver problemas de PC, notebook, Windows, Linux, rede e impressora. A pessoa busca o sintoma ou abre uma gaveta da bancada, vê o PC encenar o defeito e segue passos marcáveis, com desenhos animados e comandos explicados. Tudo em pixel art animado, tipo jogo 16 bits. Manual de manutenção, solução de problemas, suporte técnico.">
 <meta name="description" content="Guia gratuito para resolver problemas de PC, notebook, Windows, Linux, rede e impressora, com passos curtos e ilustrados.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@700&family=Source+Serif+4:wght@400;600&display=swap">
-<link rel="stylesheet" href="estilo.css?v=2">
+<link rel="preload" href="fontes/jersey-10.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/jersey-20.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css?v=3">
 </head>
 <body>
-<script src="entrada.js?v=2"></script>
+<script src="arte.js?v=3"></script>
+<script src="entrada.js?v=3"></script>
 <header class="barra"><a class="marca" href="#inicio">Keyed</a>
  <nav aria-label="Principal"><a href="#sintomas">Sintomas</a><a href="#lista">Problemas</a><a href="#antes">Segurança</a><a href="#duvidas">Dúvidas</a></nav>
  <a class="port" href="https://topdarkflames.github.io/">Meu portfólio</a></header>
 
 <main id="casa">
  <section class="hero" id="inicio">
+  <canvas data-cena="bancada" role="img" aria-label="Bancada de oficina em pixel art, com um PC aberto e um monitor que mostram o sintoma escolhido"></canvas>
   <div class="hero-t">
    <h1>Conserte seu PC<br> pelo sintoma</h1>
    <p class="lead">Guia gratuito com 136 problemas de computador, notebook, Windows, Linux, rede e impressora, resolvidos em passos curtos e desenhados.</p>
    <form class="busca" role="search"><label class="so" for="q">O que está acontecendo?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: tela azul"><button class="bt">Buscar</button><div id="sug" hidden></div></form>
   </div>
-  <div class="hero-f"><img src="foto/conector.webp" width="1500" height="1500" alt="Conector ATX de uma fonte de PC, com fios coloridos e pinos de cantos chanfrados"></div>
  </section>
 
  <section class="tri" id="sintomas">
-  <h2 data-r>O que acontece ao&nbsp;ligar?</h2>
-  <p class="tri-p" data-r style="--i:1">No conector da fonte, cada pino só entra no lugar certo. Escolha o pino que parece com o seu caso.</p>
-  <div class="plug" id="pinos" role="group" aria-label="O que acontece ao ligar" data-r style="--i:2"></div>
-  <div class="placa" id="placa" aria-live="polite" data-r style="--i:3"></div>
+  <h2>O que acontece ao&nbsp;ligar?</h2>
+  <p class="tri-p">Abra a gaveta que parece com o seu caso. O PC da bancada mostra o defeito.</p>
+  <div class="plug" id="pinos" role="group" aria-label="O que acontece ao ligar"></div>
+  <div class="placa" id="placa" aria-live="polite"></div>
  </section>
 
  <section class="res" id="resultados" hidden></section>
@@ -41,19 +41,19 @@
  <section class="como">
   <h2 data-r>Um teste por&nbsp;vez</h2>
   <p class="lead" data-r style="--i:1">Trocar peça no palpite custa caro. Cada página vai do teste mais fácil e barato ao mais trabalhoso, e você marca o que já fez.</p>
-  <div class="dia" id="dia" aria-hidden="true"></div>
+  <canvas class="cena" data-cena="passos" role="img" aria-label="Um monte de peças passa por um aparelho de teste até sobrar uma só, com um visto"></canvas>
   <div class="tres"><div data-r><h3>Sintoma</h3><p>Muitas causas possíveis, todas misturadas. Você só sabe o que está vendo.</p></div><div data-r style="--i:1"><h3>Teste</h3><p>Uma verificação de cada vez, na ordem. Cada resultado elimina uma parte.</p></div><div data-r style="--i:2"><h3>Causa</h3><p>Sobra uma resposta clara: o que ajustar, reinstalar ou trocar.</p></div></div>
  </section>
 
  <section class="antes" id="antes">
-  <img src="foto/memoria.webp" width="1920" height="794" loading="lazy" alt="Quatro slots de memória em uma placa-mãe" data-r>
+  <canvas class="quadro" data-cena="antes" data-px="5" role="img" aria-label="Técnica encosta no metal de um PC com o cabo fora da tomada" data-r></canvas>
   <h2 data-r>Antes de abrir o&nbsp;PC</h2>
   <ul data-r style="--i:1"><li><b>Copie seus arquivos.</b> Faça isso antes de qualquer reparo, mesmo os simples.</li><li><b>Tire da tomada.</b> Depois, segure o botão de ligar por 10 segundos.</li><li><b>Encoste no metal do gabinete.</b> Isso descarrega a eletricidade estática do corpo.</li><li><b>Nunca abra a fonte.</b> Ela guarda carga mesmo desligada.</li><li><b>Pare se houver fumaça, choque ou bateria inchada.</b> Procure uma assistência.</li></ul>
   <a class="bt" href="#montagem-segura" data-r style="--i:2">Ver o passo a passo</a>
  </section>
 
  <section class="duv" id="duvidas">
-  <div class="duv-l"><h2 data-r>Dúvidas comuns</h2><img src="foto/processador.webp" width="1600" height="900" loading="lazy" alt="Pinos dourados de um processador vistos de perto" data-r style="--i:1"></div>
+  <div class="duv-l"><h2 data-r>Dúvidas comuns</h2><canvas class="quadro" data-cena="retrato" data-px="6" role="img" aria-label="Retrato da técnica, de óculos e avental" data-r style="--i:1"></canvas></div>
   <div class="duv-r">
    <details name="d" open><summary>De onde vêm as soluções?</summary><p id="origem"></p></details>
    <details name="d"><summary>Preciso entender de informática?</summary><p>Não. Os passos começam pelo que não exige abrir nada: cabo, tomada, reiniciar. Quando é preciso abrir o PC, há um desenho da ação.</p></details>
@@ -67,11 +67,11 @@
 <main id="det" tabindex="-1" hidden></main>
 
 <footer>
- <a class="nome" id="nome" href="#inicio" aria-label="Keyed, voltar ao início"></a>
+ <a class="nome" href="#inicio" aria-label="Keyed, voltar ao início"><canvas data-cena="nome" data-px="4"></canvas></a>
  <div class="pe"><nav aria-label="Áreas" id="pe-areas"></nav>
- <div><p>Feito por <a href="https://topdarkflames.github.io/">TopDarkFlames</a>. Ilustrações próprias, desenhadas no GIMP. <button type="button" id="rever">Rever a entrada</button></p><p class="cred">Código aberto sob a <a href="https://opensource.org/license/mit">licença MIT</a>. Site independente, sem ligação com as marcas citadas.</p><p class="cred">Fotos, redimensionadas e recortadas: <a href="https://commons.wikimedia.org/w/index.php?curid=85446203">ATX Power connectors</a>, de Dmitry Makeev, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/w/index.php?curid=88867821">Four SDRAM DIMM slots</a>, de Project Kei, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/w/index.php?curid=71320725">Cpu Under Macro</a>, de Igal Marcelo Zimmt, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Patch_cable_with_RJ45_connector.jpg">Patch cable with RJ45 connector</a>, de www.heimnetzwerke.net, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="https://www.flickr.com/photos/155403590@N07/32140335197">Servicing Old Laptop</a>, de dejankrsmanovic, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. <a href="https://www.rawpixel.com/image/6025438/photo-image-public-domain-technology-computer">Computer motherboard close up</a>, rawpixel, CC0.</p></div></div>
+ <div><p>Feito por <a href="https://topdarkflames.github.io/">TopDarkFlames</a>. Pixel art própria, desenhada em código. <button type="button" id="rever">Rever a entrada</button></p><p class="cred">Código aberto sob a <a href="https://opensource.org/license/mit">licença MIT</a>. Site independente, sem ligação com as marcas citadas.</p><p class="cred">Letras: Jersey, VT323 e Tiny5, sob a <a href="https://openfontlicense.org">licença OFL</a>.</p></div></div>
 </footer>
-<script src="dados.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="dados.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
