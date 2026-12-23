@@ -137,7 +137,7 @@ html.entrando{overflow:hidden}html.entrando .hero-t>*{animation-play-state:pause
 #rever{border:0;background:none;padding:10px 0;font:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.16em;cursor:pointer}
 
 @media(max-width:1240px){.its{grid-template-columns:repeat(2,minmax(0,1fr))}.plug{grid-template-columns:repeat(4,minmax(0,1fr))}.plug button{min-height:104px}}
-@media(min-width:821px){.placa>canvas{width:round(down,100%,160px)}}
+@media(min-width:1241px){.placa>canvas{width:round(down,100%,160px)}}
 @media(max-width:1000px) and (min-width:821px){.d-cor{grid-template-columns:minmax(0,1fr) 320px}}
 @media(max-width:820px){
  .barra nav{display:none}.barra .port{margin-left:auto}
