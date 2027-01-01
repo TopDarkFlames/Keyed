@@ -10,24 +10,28 @@
 <link rel="preload" href="fontes/shippori.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fotos/torii.webp" as="image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23c8321f' d='M0 0h32v32H0z'/%3E%3Cpath stroke='%23f4f4f1' stroke-width='3' d='M7 11l18-2M6 19l20-2M14 4l4 24'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="fontes.css?v=8">
-<link rel="stylesheet" href="estilo.css?v=8">
+<link rel="stylesheet" href="fontes.css?v=9">
+<link rel="stylesheet" href="estilo.css?v=9">
 </head>
 <body>
-<script src="ascii.js?v=8"></script>
-<script src="fotos.js?v=8"></script>
-<script src="desenhos.js?v=8"></script>
-<script src="telas.js?v=8"></script>
-<script src="olho.js?v=8"></script>
-<script src="entrada.js?v=8"></script>
+<script src="ascii.js?v=9"></script>
+<script src="fotos.js?v=9"></script>
+<script src="desenhos.js?v=9"></script>
+<script src="telas.js?v=9"></script>
+<script src="cenas/pc.js?v=9"></script>
+<script src="cenas/pecas.js?v=9"></script>
+<script src="cenas/casa.js?v=9"></script>
+<script src="cenas/mar.js?v=9"></script>
+<script src="cenas/mesa.js?v=9"></script>
+<script src="entrada.js?v=9"></script>
 <header class="barra"><a class="marca" href="#inicio"><span class="selo" lang="ja" aria-hidden="true">キード</span>Keyed</a>
  <nav aria-label="Principal"><a href="#sintomas">Sintomas</a><a href="#lista">Problemas</a><a href="#antes">Segurança</a><a href="#duvidas">Dúvidas</a></nav>
  <a class="port" href="https://topdarkflames.github.io/">Meu portfólio</a></header>
 
 <main id="casa">
  <section class="abre" id="inicio">
-  <p class="dica" aria-hidden="true">Toque no olho</p>
-  <canvas data-foto="olho" data-fs="7" data-fsm="5" role="button" tabindex="0" aria-label="Olho feito de letras que segue o cursor. Ative para trocar a íris"></canvas>
+  <canvas data-foto="pc" data-fs="7" data-fsm="5" role="button" tabindex="0" aria-label="PC em 3D feito de letras. Ative para ver a próxima peça"></canvas>
+  <p class="peca" aria-live="polite">Toque no PC</p>
   <div class="abre-t">
   <h1>Conserte seu PC<br> pelo sintoma</h1>
   <div class="abre-b">
@@ -87,7 +91,7 @@
  <div class="cred"><p>Feito por <a href="https://topdarkflames.github.io/">TopDarkFlames</a>. Fotos de licença livre, viradas em letras por código próprio. <button type="button" id="rever">Rever a entrada</button></p><p>Código aberto sob a <a href="https://opensource.org/license/mit">licença MIT</a>. Site independente, sem ligação com as marcas citadas.</p><p>Letras: M PLUS 1 Code, Shippori Mincho e Yuji Syuku, sob a <a href="https://openfontlicense.org">licença OFL</a>.</p></div></div>
  <details class="fts"><summary>Créditos das fotos</summary><p>Todas foram recortadas, algumas perderam o fundo ou a cor, e aparecem convertidas em caracteres. As versões alteradas das fotos CC BY-SA seguem a mesma licença.</p><ul><li><a href="https://www.rawpixel.com/image/5911361/image-background-public-domain-free">Free Shirahige Shrine torii gate</a> (CC0, rawpixel)</li><li><a href="https://commons.wikimedia.org/wiki/File:Pravetz_8_Monitor_01.jpg">Pravetz 8 Monitor 01</a>, de DemieK07 (<a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a>, Wikimedia Commons)</li><li><a href="https://www.flickr.com/photos/114203744@N07/15105212517">Chidori Joint - Step 2</a>, de mattriley89 (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, Flickr)</li><li><a href="https://www.flickr.com/photos/114203744@N07/15268731526">Chidori Joint - Step 3</a>, de mattriley89 (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, Flickr)</li><li><a href="https://stocksnap.io/photo/technology-motherboard-PUWNNLCU1C">Technology Motherboard</a>, de Lenharth Systems (CC0, StockSnap)</li><li><a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/186624326">Hand holds RAM module above a computer motherboard illuminated by vibrant red and blue li…</a>, de Shixart1985 (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, Wikimedia Commons)</li><li><a href="https://www.rawpixel.com/image/6024169/photo-image-public-domain-waves-beach">Large waves crashing lighthouse</a> (CC0, rawpixel)</li><li><a href="https://commons.wikimedia.org/w/index.php?curid=75932740">Bamboo forest arashiyama</a>, de Helito (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, Wikimedia Commons)</li><li><a href="https://commons.wikimedia.org/wiki/File:Genkoan-Windows.jpg">Genkoan-Windows</a>, de Fg2 (domínio público, Wikimedia Commons)</li><li><a href="https://commons.wikimedia.org/w/index.php?curid=58758717">「富嶽三十六景 凱風快晴」</a>, de Katsushika Hokusai (CC0, Wikimedia Commons)</li><li><a href="https://commons.wikimedia.org/w/index.php?curid=14940088">Daruma Doll</a>, de Brücke-Osteuropa (CC0, Wikimedia Commons)</li><li><a href="https://commons.wikimedia.org/w/index.php?curid=40604675">Sleeping cat (8610440548)</a>, de Moyan Brenn from Italy (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, Wikimedia Commons)</li><li><a href="https://www.rawpixel.com/image/3296889/free-photo-image-waves-sea-adventure">black white photo ocean waves</a> (CC0, rawpixel)</li><li><a href="https://www.rawpixel.com/image/6022521/laptop-the-dark-free-public-domain-cc0-image">Laptop dark</a> (CC0, rawpixel)</li><li><a href="https://www.flickr.com/photos/71318001@N00/4981240522">Q-Connector for Puzzle Lovers</a>, de Borogove (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, Flickr)</li><li><a href="https://commons.wikimedia.org/wiki/File:2023_Z%C5%82%C4%85cze_zasilania_ATX.jpg">2023 Złącze zasilania ATX</a>, de Jacek Halicki (<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, Wikimedia Commons)</li><li><a href="https://stocksnap.io/photo/computer-ram-52KJ8KZGWY">Computer Ram</a>, de Charlie Belvin Designs (CC0, StockSnap)</li><li><a href="https://commons.wikimedia.org/w/index.php?curid=115326937">Cooler Master Hyper 212 EVO - CPU Cooler with 120mm PWM Fan (RR-212E-20PK-R2)</a>, de osman gucel (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, Wikimedia Commons)</li><li><a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/106247206">Be quiet! BQT L7-350W-1166</a>, de Raimond Spekking (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, Wikimedia Commons)</li><li><a href="https://commons.wikimedia.org/w/index.php?curid=19623983">Vertex 2 Solid State Drive by OCZ-top oblique PNr°0307</a>, de D-Kuru (<a href="https://creativecommons.org/licenses/by-sa/3.0/at/deed.en">CC BY-SA 3.0</a>, Wikimedia Commons)</li><li><a href="https://commons.wikimedia.org/w/index.php?curid=18779931">ASUS NVIDIA GeForce 210 silent graphics card with HDMI</a>, de Joydeep (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, Wikimedia Commons)</li><li><a href="https://commons.wikimedia.org/w/index.php?curid=45051418">CR2032 battery, KTS-2728</a>, de Raimond Spekking (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, Wikimedia Commons)</li><li><a href="https://stocksnap.io/photo/mac-apple-JMEFRNTQ1F">Mac Apple</a>, de Jess Watters (CC0, StockSnap)</li><li><a href="https://commons.wikimedia.org/w/index.php?curid=47215792">HDMI Cable</a>, de Kannan shanmugam,shanmugam studio, Kollam (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, Wikimedia Commons)</li><li><a href="https://commons.wikimedia.org/w/index.php?curid=2680198">La Fonera 29 rear antenna connector flat Ethernet cable</a>, de Didier Misson (<a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>, Wikimedia Commons)</li><li><a href="https://commons.wikimedia.org/w/index.php?curid=143899143">TP-Link Archer A6 Router (v4) - Back Side</a>, de Paowee (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, Wikimedia Commons)</li><li><a href="https://www.rawpixel.com/image/3295250/free-photo-image-creative-commons-cc0-computer">Close-up head open hard drive</a> (CC0, rawpixel)</li><li><a href="https://www.rawpixel.com/image/5963787/free-public-domain-cc0-photo">Untitled</a> (CC0, rawpixel)</li><li><a href="https://commons.wikimedia.org/w/index.php?curid=7119117">Webcam On Laptop</a>, de Sushiflinger (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, Wikimedia Commons)</li><li><a href="https://commons.wikimedia.org/w/index.php?curid=5159765">PC Mass storage device USB flash drives</a>, de user:健ちゃん (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, Wikimedia Commons)</li><li><a href="https://www.rawpixel.com/image/6033510/electrical-cable-free-public-domain-cc0-photo">Electrical cable</a> (CC0, rawpixel)</li></ul></details>
 </footer>
-<script src="dados.js?v=8"></script>
-<script src="app.js?v=8"></script>
+<script src="dados.js?v=9"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>

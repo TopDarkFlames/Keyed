@@ -1,7 +1,7 @@
-// Entrada: duas mãos fecham um encaixe japonês, o sol nasce atrás do torii, o nome cai, o sol vira íris e o olho abre no site.
+// Entrada: duas mãos fecham um encaixe japonês, o sol nasce atrás do torii, o nome cai, o sol vira a ventoinha e o PC se monta no site.
 // É uma cena de fotos.js em tela cheia. Passa uma vez por aba; clique, tecla ou "Pular" encerra.
 {
-const raiz=document.documentElement,{lim,fase,para,cai,disco,CENAS}=FOTO,T={junta:1.25,torii:1.9,nome:2.3,olho:3.45,some:4.75,fim:5.5};
+const raiz=document.documentElement,{lim,fase,para,cai,CENAS}=FOTO,T={junta:1.25,torii:1.9,nome:2.3,pc:3.45,some:4.75,fim:5.5};
 let tmp;
 CENAS.entrada={f:['junta1','junta2','torii'],tela:1,n:[0,1],pinta(g,w,h,t,e,[a,b,c]){
  if(e<T.torii+.5){ // o encaixe
@@ -10,15 +10,15 @@ CENAS.entrada={f:['junta1','junta2','torii'],tela:1,n:[0,1],pinta(g,w,h,t,e,[a,b
    if(d<.5){g.strokeStyle='#e2391f';g.lineWidth=w*.014*(1-d/.5);for(let i=0;i<22;i++){const q=i/22*6.283,r=w*(.05+d*.75),l=w*.07*(1-d/.5);g.beginPath();g.moveTo(w*.53+Math.cos(q)*r,h*.5+Math.sin(q)*r);g.lineTo(w*.53+Math.cos(q)*(r+l),h*.5+Math.sin(q)*(r+l));g.stroke()}}}}
  if(e>T.torii){ // o torii, no mesmo lugar em que vai ficar na página
   tmp??=document.createElement('canvas');tmp.width=c.width;tmp.height=c.height;CENAS.abre.pinta(tmp.getContext('2d'),c.width,c.height,t,(e-T.torii)*1.5,[c]);
-  // o sol nasce no lugar exato da íris e encolhe até o tamanho dela
-  const H=document.querySelector('[data-foto=olho]'),r=H?.getBoundingClientRect(),q=w/innerWidth;
-  if(r?.width){const M=OLHO.medidas(r.width,r.height),x=(r.left+M.x)*q,y=(r.top+M.y)*q,L=Math.max(x,w-x)*2.02*(w<h?1.5:1),k=para(fase(e,T.olho,T.olho+.75)),o=fase(e,T.torii,T.torii+.5),raio=L*.118,ri=M.a*q*OLHO.SI*OLHO.R;
-   g.globalAlpha=o*(1-fase(e,T.olho,T.olho+.45));g.drawImage(tmp,x-L/2,y-L*c.height/c.width*.45,L,L*c.height/c.width);
-   if(e<T.some)H._pronto=0;else if(!H._pronto){H._pronto=1;H._t0=t-9;FOTO.pintar(H,t)} // o olho de baixo fica igual ao de cima antes de dissolver
-   if(e>T.olho){g.globalAlpha=1-fase(e,T.olho+.75,T.olho+.95);disco(g,x,y,raio+(ri-raio)*k,'#e2391f');
-    const a=para(fase(e,T.olho+.45,T.olho+1.15));if(a>0){const cw=(H._cw||4)*r.width/H.width,ch=(H._ch||8)*r.height/H.height,W=Math.ceil(r.width/cw),Z=Math.ceil(r.height/ch);OLHO.o.yaw=OLHO.o.pit=0;g.globalAlpha=fase(e,T.olho+.45,T.olho+.75);g.globalCompositeOperation='lighten';g.drawImage(OLHO.pinta(W,Z,cw,ch,t,a),r.left*q,r.top*q,r.width*q,r.height*q);g.globalCompositeOperation='source-over'}}}
+  // o sol nasce inteiro na tela, depois corre e encolhe até o lugar exato da ventoinha da frente
+  const H=document.querySelector('[data-foto=pc]'),r=H?.getBoundingClientRect(),q=w/innerWidth;
+  if(r?.width){const V=PC3D.ventoinha(r.width,r.height),vx=(r.left+V.x)*q,vy=(r.top+V.y)*q,x=w<h?vx:w*.7,y=w<h?vy:h*.47,L=Math.max(x,w-x)*2.02*(w<h?1.5:1),k=para(fase(e,T.pc,T.pc+.75)),o=fase(e,T.torii,T.torii+.5),raio=L*.118,rv=V.r*q;
+   g.globalAlpha=o*(1-fase(e,T.pc,T.pc+.45));g.drawImage(tmp,x-L/2,y-L*c.height/c.width*.45,L,L*c.height/c.width);
+   if(e<T.some)H._pronto=0;else if(!H._pronto){H._pronto=1;H._t0=t-9;FOTO.pintar(H,t)} // o PC de baixo fica igual ao de cima antes de dissolver
+   if(e>T.pc){g.globalAlpha=1-fase(e,T.pc+.75,T.pc+1.05);g.fillStyle='#e2391f';g.beginPath();g.ellipse(x+(vx-x)*k,y+(vy-y)*k,(raio+(rv-raio)*k)*(1-.42*k),raio+(rv-raio)*k,0,0,7);g.fill();
+    const a=para(fase(e,T.pc+.45,T.pc+1.2));if(a>0){const cw=(H._cw||4)*r.width/H.width,ch=(H._ch||8)*r.height/H.height;g.globalAlpha=fase(e,T.pc+.45,T.pc+.85);g.globalCompositeOperation='lighten';g.drawImage(PC3D.pinta(Math.ceil(r.width/cw),Math.ceil(r.height/ch),cw,ch,t,{montado:a,pose:0}),r.left*q,r.top*q,r.width*q,r.height*q);g.globalCompositeOperation='source-over'}}}
   g.globalAlpha=1}
- if(e>T.nome&&e<T.olho+.4){g.globalAlpha=1-fase(e,T.olho,T.olho+.4);const px=Math.min(w*.25,h*.5),L=[...'KEYED'],f=`600 ${px}px "Shippori Mincho"`;g.font=f;const W=L.map(l=>g.measureText(l).width),S=W.reduce((x,y)=>x+y);let x=(w-S)/2;
+ if(e>T.nome&&e<T.pc+.4){g.globalAlpha=1-fase(e,T.pc,T.pc+.4);const px=Math.min(w*.25,h*.5),L=[...'KEYED'],f=`600 ${px}px "Shippori Mincho"`;g.font=f;const W=L.map(l=>g.measureText(l).width),S=W.reduce((x,y)=>x+y);let x=(w-S)/2;
   L.forEach((l,i)=>{const d=cai(lim((e-T.nome-i*.11)/.38)),q=e-T.nome-i*.11-.38,y=h*.5-(1-d)*h*.9-(q>0?Math.abs(Math.sin(q*14))*h*.05*Math.max(0,1-q*3):0);g.lineWidth=px*.13;g.strokeStyle='#000';g.lineJoin='round';g.textAlign='left';g.textBaseline='middle';g.font=f;g.strokeText(l,x,y);g.fillStyle='#fff';g.fillText(l,x,y);x+=W[i]});g.globalAlpha=1}
 }};
 let caixa=null;

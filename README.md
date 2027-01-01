@@ -1,4 +1,4 @@
-<a href="https://topdarkflames.github.io/Keyed/"><img src="docs/capa.webp" alt="Keyed. Fix your PC by symptom. A 3D eye made of letters, with a red sun and a torii gate as its iris." width="100%"></a>
+<a href="https://topdarkflames.github.io/Keyed/"><img src="docs/capa.webp" alt="Keyed. Fix your PC by symptom. A 3D PC made of letters that follows your cursor and pulls out one part per click." width="100%"></a>
 
 # Keyed
 
@@ -40,9 +40,9 @@ Every problem has its common causes, steps you can tick off, animated drawings o
 
 `fotos.js` takes an openly licensed photo and redraws it as characters in a WebGL shader. It measures how much ink each letter has in the site's own font, then gives every cell the letter that matches the light there. Because it runs live, the water ripples, the bamboo sways, the cat breathes and the light follows your cursor. The bamboo forest is written in kanji: 木, 林, 森, 竹.
 
-The eye on the first screen has no photo behind it. `olho.js` computes a sphere for every character, so it turns in 3D to follow your cursor, squints when you get close and looks at the search box while you type. Each click changes the iris: fibers, a fan, a hard drive, a processor, then the sun behind a torii gate. Four quick clicks overload it and the picture tears like a crashing PC.
+The PC on the first screen has no photo behind it. `cenas/pc.js` casts a ray for every character against boxes and cylinders, so the case turns in 3D to follow your cursor and comes apart when you get close. Each click pulls out a part in red and links to its most common problem. Four quick clicks crash the picture for a moment.
 
-Clicking any photo sends a ripple through its letters, and bright areas shift more than dark ones as the cursor moves, which gives them depth.
+The photos react in their own way too. Current runs along the motherboard toward your cursor, bamboo moves aside, the lighthouse points its beam at you and sends out a Wi-Fi signal, and Mount Fuji prints itself again one ink at a time.
 
 The monitor is a photo too. What shows on its screen is painted into the photo first, so the fault becomes letters along with everything else.
 
@@ -66,7 +66,8 @@ Plain HTML, CSS and JavaScript, with no dependencies and no build step.
 | `index.html` | Page structure |
 | `estilo.css`, `fontes.css` | Layout, frames made of `+ - \|`, colours and fonts |
 | `fotos.js` | Turns photos into letters: shader, scenes and the monitor |
-| `olho.js` | The 3D eye on the first screen |
+| `cenas/` | The 3D PC and how each photo reacts to the cursor and clicks |
+| `testes/` | Browser tests: `python3 testes/teste_site.py` (needs Playwright and Chrome) |
 | `ascii.js` | Small grid engine for the repair drawings |
 | `desenhos.js`, `telas.js` | 39 repair drawings: parts and screens |
 | `app.js` | Search, symptom picker and problem pages |

@@ -9,6 +9,10 @@ const PINOS=[['Não faz nada','nao-liga','botao-gabinete','choque'],['Liga e apa
 const arte=(n,x='')=>`<canvas data-arte="${n}" ${x||'aria-hidden="true"'}></canvas>`;
 const INI=6,$=s=>document.querySelector(s),q=$('#q'),sug=$('#sug'),casa=$('#casa'),det=$('#det');
 const P=Object.fromEntries(PROBLEMAS.map(p=>[p.id,p]));
+// PC do topo: a peça da vez aparece na legenda, com o problema mais comum dela
+const pcTela=document.querySelector('[data-foto=pc]'),peca=document.querySelector('.peca');
+PC3D.aoTrocar=x=>{const p=x&&P[x.problema];peca.innerHTML=p?`<b>${x.nome}</b> <a href="#${p.id}">${p.titulo}</a>`:'Toque no PC';pcTela.setAttribute('aria-label',`PC em 3D feito de letras${p?', com '+x.nome+' em destaque':''}. Ative para ver a próxima peça`)};
+pcTela.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();const r=pcTela.getBoundingClientRect(),v=PC3D.ventoinha(r.width,r.height);FOTO.onda(r.left+v.x,r.top+v.y)});
 const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),txt=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>');
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 let feitos={},abertas={},pino=0;

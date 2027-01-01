@@ -37,7 +37,7 @@ button,input{font:inherit;color:inherit;border-radius:0}button{cursor:pointer}
 /* abertura: buscar, ou abrir a gaveta. As duas ações cabem na primeira tela */
 .abre{position:relative;height:clamp(560px,calc(100svh - 64px),940px)}
 .abre>canvas{position:absolute;inset:0;height:100%}
-.abre>canvas{cursor:pointer;touch-action:manipulation}.abre>canvas:focus-visible{outline:2px solid var(--a-sol);outline-offset:-6px}.dica{position:absolute;right:var(--m);bottom:22px;z-index:1;margin:0;pointer-events:none;transition:opacity .4s}.dica.ja{opacity:0}
+.abre>canvas{cursor:pointer;touch-action:manipulation}.abre>canvas:focus-visible{outline:2px solid var(--a-sol);outline-offset:-6px}.peca{position:absolute;right:var(--m);bottom:22px;z-index:1;margin:0;text-align:right;white-space:nowrap}.peca b{color:var(--a-sol);white-space:nowrap}.peca a{display:inline-flex;min-height:44px;align-items:center}
 .abre-t{position:relative;height:100%;width:min(47%,760px);padding:0 0 4vh var(--m);display:flex;flex-direction:column;justify-content:center;gap:32px}
 .abre h1{white-space:nowrap;font-size:clamp(2.5rem,6.1vw,7rem);line-height:.98;letter-spacing:-.035em}
 .abre-b{display:grid;gap:24px}
@@ -163,7 +163,7 @@ html.entrando{overflow:hidden}
 }
 @media(max-width:700px){
  .barra nav{display:none}.barra .port{margin-left:auto}
- .dica{top:12px;bottom:auto;font-size:.8125rem}.abre{height:auto}.abre>canvas{position:static;height:min(56svh,112vw)}.abre-t{width:auto;height:auto;padding:4px var(--m) 36px;gap:18px}.abre h1{font-size:11.4vw}.abre-b{gap:18px}
+ .peca{position:static;min-height:44px;padding:0 var(--m);font-size:.875rem;text-align:left;display:flex;align-items:center;gap:1ch;white-space:normal}.abre{height:auto}.abre>canvas{position:static;height:min(56svh,112vw)}.abre-t{width:auto;height:auto;padding:4px var(--m) 36px;gap:18px}.abre h1{font-size:11.4vw}.abre-b{gap:18px}
  .topo{height:230px}
  .tri{display:block}.tri>canvas{height:270px;position:sticky;top:0;z-index:3;background:var(--a-papel);margin:12px calc(-1*var(--m)) 0;width:calc(100% + 2*var(--m));max-width:none}
  .tri-t{column-gap:12px}.tri-t .kj{font-size:1.875rem;margin:0}.tri h2{font-size:1.5rem}

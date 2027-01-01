@@ -154,7 +154,9 @@ const io=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){vis.add(
 const ro=new ResizeObserver(l=>l.forEach(x=>{medir(x.target);if(vis.has(x.target))pintar(x.target,agora())}));
 let ult=0;function passo(ms){requestAnimationFrame(passo);const rapido=!ruim&&[...vis].some(c=>c._d?.cel||c._on);if(quieto.matches||fixo!==null||ms-ult<(ruim?100:rapido?30:48)||document.documentElement.classList.contains('entrando'))return;ult=ms;const t=agora();for(const c of vis){if(!c.isConnected){solta(c);continue}if(c._d&&!c._d.liso){const a=c._r&&Math.abs(c._r[0]-.5)<1.5&&Math.abs(c._r[1]-.5)<1.5?[c._r[0]-.5,c._r[1]-.5]:[0,0],p=c._p??=[0,0];for(const i of[0,1]){p[i]+=(a[i]-p[i])*.14;if(Math.abs(p[i])<.002)p[i]=0}}pintar(c,t)}}
 // clique em qualquer ponto: uma onda atravessa as fotos que estão na tela
-const onda=(x,y)=>{if(quieto.matches)return;for(const c of vis){const r=c.getBoundingClientRect();c._on=[(x-r.left)/r.width,(y-r.top)/r.height,agora()]}},ondaDe=c=>{if(!c._on)return null;const e=agora()-c._on[2];return e<1.1?[c._on[0],c._on[1],e]:c._on=null};
+// onde está o cursor dentro da foto (0 a 1), ou null. As cenas usam para reagir
+const ponto=c=>{const r=c._r,z=c._z;return r&&z&&r[0]>=0&&r[0]<=1&&r[1]>=0&&r[1]<=1?[r[0]*z[0]+z[2],r[1]*z[1]+z[3]]:null};
+const onda=(x,y)=>{for(const c of vis){if(quieto.matches&&!c._d?.cel)continue;const r=c.getBoundingClientRect(),a=(x-r.left)/r.width,b=(y-r.top)/r.height,z=c._z;if(z&&c._d.clique&&a>=0&&a<=1&&b>=0&&b<=1)c._d.clique(a*z[0]+z[2],b*z[1]+z[3],quieto.matches?2:agora(),c);if(quieto.matches){pintar(c,2);continue}c._on=[(x-r.left)/r.width,(y-r.top)/r.height,agora()]}},ondaDe=c=>{if(!c._on)return null;const e=agora()-c._on[2];return e<1.1?[c._on[0],c._on[1],e]:c._on=null};
 addEventListener('click',e=>{if(e.detail)onda(e.clientX,e.clientY)});
 const solta=c=>{vis.delete(c);io.unobserve(c);ro.unobserve(c);const x=c._s&&cacheTex.get(c._s);if(x&&gl){gl.deleteTexture(x);cacheTex.delete(c._s)}};
 requestAnimationFrame(passo);
@@ -163,5 +165,5 @@ const ligar=raiz=>raiz.querySelectorAll('canvas[data-foto]').forEach(c=>{if(c._f
 const troca=(c,n)=>{if(c.dataset.foto===n)return;c.dataset.foto=n;prepara(c)};
 document.fonts?.ready.then(()=>Promise.all([document.fonts.load('700 16px "M PLUS 1 Code"','aM'),document.fonts.load('500 16px "M PLUS 1 Code"','木'),document.fonts.load('600 90px "Shippori Mincho"','K')])).then(()=>{if(gl)for(const k in rolos){gl.deleteTexture(rolos[k]);delete rolos[k]}for(const c of vis)pintar(c,agora())});
 const sintoma=i=>{pc.i=i;pc.t0=fixo===null?agora():0;const c=document.querySelector('[data-foto=bancada]');if(c&&quieto.matches)pintar(c,pc.t0)};
-return{onda,LEG,CENAS,ligar,troca,sintoma,pintar,medir,prepara,foto,agora,quieto,pc,lim,fase,para,cai,dizer,disco,feito:false};
+return{ponto,onda,LEG,CENAS,ligar,troca,sintoma,pintar,medir,prepara,foto,agora,quieto,pc,lim,fase,para,cai,dizer,disco,feito:false};
 })();
