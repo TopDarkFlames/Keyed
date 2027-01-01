@@ -1,7 +1,7 @@
 // Motor ASCII: cada <canvas> é uma grade de caracteres (célula 1:2), redesenhada a 12 quadros por segundo só enquanto está na tela.
-// <canvas data-arte="nome"> usa DESENHOS[nome] em 56x18. <canvas data-cena="nome" data-fs="16"> usa CENAS[nome] e preenche a caixa.
+// <canvas data-arte="nome"> usa DESENHOS[nome] em 56x18. As fotos viradas em letras ficam em fotos.js.
 const ASCII=(()=>{
-const RAMPA=' .:-=+*#%@',MADEIRA=' 一二三川木林森',CENAS={},DESENHOS={},pc={i:0,t0:0};
+const RAMPA=' .:-=+*#%@',MADEIRA=' 一二三川木林森',DESENHOS={};
 // cores por papel: cada seção define estas variáveis no CSS, e o desenho acompanha o tema
 const COR={k:'--a-tinta',m:'--a-meio',f:'--a-fraco',a:'--a-sol',b:'--a-flor',v:'--a-folha',z:'--a-mar',o:'--a-ouro',p:'--a-papel'};
 const FONTE='"M PLUS 1 Code",ui-monospace,monospace',largo=s=>/[\u3000-\u30ff\u4e00-\u9fff\uff00-\uff60]/.test(s);
@@ -35,13 +35,13 @@ class Grade{
  kanji(ch,x,y,l,c='k',p=1,r=RAMPA){const o=molde(ch,l);if(o)this.campo(x,y,o.C,l,(i,j)=>{const v=o.m[j*o.C+i];return v<.06||(i/o.C*.6+j/l*.4)>p*1.02?null:Math.min(1,.25+v*.85)},c,r)}
 }
 const quieto=matchMedia('(prefers-reduced-motion:reduce)'),vis=new Set,fixo=new URLSearchParams(location.search).get('t'),agora=()=>fixo===null?performance.now()/1000:+fixo;
-function medir(c){const d=c.dataset,w=c.clientWidth,h=c.clientHeight;if(!w||(d.cena&&!h))return;
- let C=56,L=18;if(d.cena){const fs=innerWidth<821?+(d.fsm||Math.min(12,d.fs||16)):+(d.fs||16);C=Math.max(8,Math.round(w/(fs/2)));L=Math.max(4,Math.round(h/(w/C*2)))}
+function medir(c){const w=c.clientWidth;if(!w)return;
+ const C=56,L=18;
  const r=Math.min(3,devicePixelRatio||1),s=w/C;c.width=Math.round(w*r);c.height=Math.round(s*2*L*r);c._s=s*r;c._q=new Grade(C,L);c._v=null;
  const e=getComputedStyle(c);c._k={};for(const k in COR)c._k[k]=e.getPropertyValue(COR[k]).trim()||e.color}
 function pintar(c,t){const q=c._q;if(!q)return;const d=c.dataset,g=c._g??=c.getContext('2d'),s=c._s,K=c._k;q.zera();
- const fn=d.cena?CENAS[d.cena]:DESENHOS[d.arte];if(!fn)return;
- try{fn(q,quieto.matches?2.5:d.cena==='bancada'?t-pc.t0:t,quieto.matches?9:fixo!==null?t:t-(c._t0??=t))}catch(e){vis.delete(c);throw e}
+ const fn=DESENHOS[d.arte];if(!fn)return;
+ try{fn(q,quieto.matches?2.5:t,quieto.matches?9:fixo!==null?t:t-(c._t0??=t))}catch(e){vis.delete(c);throw e}
  // redesenha só as células que mudaram
  const v=c._v,n=q.c.length,novo=v?null:(g.clearRect(0,0,c.width,c.height),1);g.textBaseline='middle';g.textAlign='left';g.font=`500 ${s*2}px ${FONTE}`;
  const suja=new Uint8Array(n),C=q.C,px=i=>Math.round(i%C*s),py=i=>Math.round((i/C|0)*s*2),ex=i=>Math.round((i%C+1)*s)-px(i),ey=i=>Math.round(((i/C|0)+1)*s*2)-py(i);
@@ -57,9 +57,8 @@ const ro=new ResizeObserver(l=>l.forEach(e=>{if(e.contentRect.width!==e.target._
 let ult=0;function passo(ms){requestAnimationFrame(passo);if(quieto.matches||fixo!==null||ms-ult<80||document.documentElement.classList.contains('entrando'))return;ult=ms;const t=agora();for(const c of vis)c.isConnected?pintar(c,t):(vis.delete(c),io.unobserve(c),ro.unobserve(c))}
 requestAnimationFrame(passo);
 addEventListener('pointermove',e=>{for(const c of vis){if(!c._q)continue;const r=c.getBoundingClientRect(),s=r.width/c._q.C;c._q.mx=(e.clientX-r.left)/s;c._q.my=(e.clientY-r.top)/(s*2)}},{passive:true});
-const ligar=raiz=>raiz.querySelectorAll('canvas[data-arte],canvas[data-cena]').forEach(c=>{if(c._ok)return;c._ok=1;medir(c);ro.observe(c);io.observe(c)});
+const ligar=raiz=>raiz.querySelectorAll('canvas[data-arte]').forEach(c=>{if(c._ok)return;c._ok=1;medir(c);ro.observe(c);io.observe(c)});
 document.fonts?.load('500 16px "M PLUS 1 Code"','aア').then(todos);document.fonts?.addEventListener('loadingdone',todos);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',todos);
 new MutationObserver(todos).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-const sintoma=i=>{pc.i=i;pc.t0=fixo===null?agora():0;const c=document.querySelector('[data-cena=bancada]');if(c&&quieto.matches)pintar(c,0)};
-return{CENAS,DESENHOS,RAMPA,MADEIRA,Grade,COR,ligar,pintar,medir,sintoma,pc,sorte,agora,quieto,fala:-9};
+return{DESENHOS,RAMPA,MADEIRA,Grade,COR,ligar,pintar,medir,sorte,agora,quieto};
 })();

@@ -1,4 +1,4 @@
-<a href="https://topdarkflames.github.io/Keyed/"><img src="docs/capa.webp" alt="Keyed. Fix your PC by symptom. A PC drawn in ASCII characters, in front of a red sun, acts out each fault: dead, beeping, no signal, blue screen, slow." width="100%"></a>
+<a href="https://topdarkflames.github.io/Keyed/"><img src="docs/capa.webp" alt="Keyed. Fix your PC by symptom. A torii gate in the water with a red sun behind it, a photo made of letters." width="100%"></a>
 
 # Keyed
 
@@ -28,19 +28,21 @@ A *keyed* connector only fits one way. So do the joints of 木組み (*kigumi*),
 
 Open the drawer that matches your case and the PC acts out the fault. Or search by symptom or error code.
 
-<img src="docs/sintomas.webp" alt="A cabinet with eight drawers, each one a symptom. The blue screen drawer is open, the ASCII PC shows a blue screen and the first test sits below." width="100%">
+<img src="docs/sintomas.webp" alt="A cabinet with eight drawers, each one a symptom. The blue screen drawer is open, a CRT monitor made of letters shows a blue screen and the first test sits below." width="100%">
 
 ## One test at a time
 
 Every problem has its common causes, steps you can tick off, animated drawings of the action, and many say what to try if nothing works. Every command says what it does and has a copy button.
 
-<img src="docs/passos.webp" alt="The page for an overheating processor, with two steps marked [x], a text progress bar, and the ASCII drawings beside them." width="100%">
+<img src="docs/passos.webp" alt="The page for an overheating processor, with two steps marked [x], a text progress bar, a photo made of letters on top and the ASCII drawings beside them." width="100%">
 
-## Every picture is made of characters
+## Real photos, turned into letters live
 
-There are no image files on the site. `ascii.js` is a small engine that fills a grid of characters on a canvas: latin letters, symbols, kana and kanji, one cell wide or two. It redraws only the cells that changed, 12 times per second, and only for drawings on screen. The bamboo forest is written with 竹, the kanji for bamboo.
+`fotos.js` takes an openly licensed photo and redraws it as characters in a WebGL shader. It measures how much ink each letter has in the site's own font, then gives every cell the letter that matches the light there. Because it runs live, the water ripples, the bamboo sways, the cat breathes and the light follows your cursor. The bamboo forest is written in kanji: 木, 林, 森, 竹.
 
-Visitors who ask for reduced motion get still frames, and the page follows the system's dark theme.
+The monitor is a photo too. What shows on its screen is painted into the photo first, so the fault becomes letters along with everything else.
+
+The 39 repair drawings are plain ASCII, made by hand in code, because a diagram shows the action better than a photo. Visitors who ask for reduced motion get still frames. Without WebGL, the photos show in grey.
 
 ## Where the fixes come from
 
@@ -52,20 +54,21 @@ Plain HTML, CSS and JavaScript, with no dependencies and no build step.
 
 - `git clone https://github.com/TopDarkFlames/Keyed.git` → downloads the project
 - `cd Keyed` → enters the folder
-- Open `index.html` in your browser
+- `python3 -m http.server` → starts a local server, needed because browsers block the photo effect on files opened straight from disk
+- Open `http://localhost:8000`
 
 | File | What it holds |
 | :-- | :-- |
 | `index.html` | Page structure |
 | `estilo.css`, `fontes.css` | Layout, frames made of `+ - \|`, colours and fonts |
-| `ascii.js` | The ASCII engine and the animation loop |
-| `cenas.js` | The PC that acts out each fault, the workshop and the logo |
-| `areas.js` | Six landscapes, one per area |
+| `fotos.js` | Turns photos into letters: shader, scenes and the monitor |
+| `ascii.js` | Small grid engine for the repair drawings |
 | `desenhos.js`, `telas.js` | 39 repair drawings: parts and screens |
 | `app.js` | Search, symptom picker and problem pages |
 | `entrada.js` | Intro animation |
 | `dados.js` | The 136 problems, sources and image descriptions |
 | `fontes/` | Fonts cut down to the characters in use |
+| `fotos/` | The photos, with [credits](fotos/CREDITS.md) |
 | `docs/` | Images for this README |
 
 ## Add a problem
@@ -92,7 +95,8 @@ A new kanji or kana must also be added to the files in `fontes/`, which hold onl
 
 ## License
 
-- **Code, text and ASCII art:** [MIT](LICENSE).
+- **Code, text and repair drawings:** [MIT](LICENSE).
+- **Photos in `fotos/`, and the images in `docs/` made from them:** CC0, public domain, CC BY and CC BY-SA. Authors and links are in [fotos/CREDITS.md](fotos/CREDITS.md).
 - **Fonts in `fontes/`:** M PLUS 1 Code, Shippori Mincho and Yuji Syuku, under the [SIL Open Font License](fontes/OFL.txt).
 
 Windows, Linux, NVIDIA and other names belong to their owners. This project is not affiliated with or endorsed by them.
