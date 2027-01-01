@@ -92,12 +92,13 @@ function rolo(cw,ch,mata){const k=cw+'x'+ch+mata;if(rolos[k])return rolos[k];con
  c.width=cw;c.height=ch;const peso=s.map(l=>{g.clearRect(0,0,cw,ch);g.font=fonte;g.textAlign='center';g.textBaseline='middle';g.fillText(l,cw/2,ch/2);const d=g.getImageData(0,0,cw,ch).data;let n=0;for(let i=3;i<d.length;i+=4)n+=d[i];return n/255/cw/ch}),mx=Math.max(...peso);
  const a=document.createElement('canvas');a.width=cw*NC;a.height=ch*2;const q=a.getContext('2d');q.font=fonte;q.textAlign='center';q.textBaseline='middle';q.fillStyle='#fff';
  for(let i=0;i<NC;i++){const o=s.map((_,j)=>j).sort((x,y)=>Math.abs(peso[x]-i/(NC-1)*mx)-Math.abs(peso[y]-i/(NC-1)*mx));for(let r=0;r<2;r++){q.save();q.beginPath();q.rect(i*cw,r*ch,cw,ch);q.clip();q.fillText(s[o[i<2?0:r]],(i+.5)*cw,(r+.5)*ch);q.restore()}}
+ if(ruim){const d=q.getImageData(0,0,a.width,a.height).data;return rolos[k]=new Uint8Array(d.length/4).map((_,i)=>d[i*4+3])}
  const x=tex(gl.NEAREST);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,a);return rolos[k]=x}
 
 const imgs={},foto=n=>imgs[n]??=new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.onerror=()=>r(null);i.src=`fotos/${n}.webp`});
 const vis=new Set,rgb=s=>{const m=s.match(/[\da-f]{2}/gi);return m&&s[0]==='#'?m.slice(0,3).map(h=>parseInt(h,16)/255):[.95,.92,.88]};
 async function prepara(c){const n=c.dataset.foto,d=CENAS[n]||{f:[n],ef:5,n:[.04,.74],foco:FOCO[n]};c._d=d;c._n=n;const l=await Promise.all(d.f.map(foto));if(c.dataset.foto!==n)return;if(l.some(i=>!i))return;c._i=l;c._s=null;c._t0=null;medir(c);if(vis.has(c))pintar(c,agora())}
-function medir(c){const w=c.clientWidth,h=c.clientHeight;if(!w||!h||!c._i)return;const d=c._d,r=Math.min(2,devicePixelRatio||1),cel=innerWidth<821,fs=+(cel&&c.dataset.fsm||c.dataset.fs||(cel?8:10));
+function medir(c){const w=c.clientWidth,h=c.clientHeight;if(!w||!h||!c._i)return;if(!gl&&!ruim)iniciaGL();const d=c._d,r=ruim?1:Math.min(2,devicePixelRatio||1),cel=innerWidth<821,fs=+(cel&&c.dataset.fsm||c.dataset.fs||(cel?8:10));
  c._ch=Math.max(6,Math.round(fs*r));c._cw=d.mata?c._ch:Math.round(c._ch/2);c.width=Math.round(w*r);c.height=Math.round(h*r);
  const e=getComputedStyle(c);c._k=rgb(e.getPropertyValue('--a-tinta').trim());c._sol=rgb(e.getPropertyValue('--a-sol').trim());c._inv=e.getPropertyValue('--a-inv').trim()==='1'?1:0;
  // enquadramento: cobre a caixa, centrado no foco. data-z="x,y,zoom" muda por lugar
@@ -109,9 +110,32 @@ function quadro(c,t,e){ // a foto, ou a cena pintada por cima dela
  const d=c._d,[i]=c._i;if(c._s&&!d.pinta)return c._s;
  const s=c._s??=document.createElement('canvas'),w=d.tela?960:i.width,h=d.tela?Math.round(960*c.height/c.width):i.height;if(s.width!==w||s.height!==h){s.width=w;s.height=h;s._novo=1}
  const g=s.getContext('2d');g.globalAlpha=1;g.globalCompositeOperation='source-over';g.fillStyle=c._inv?'#fff':'#000';g.fillRect(0,0,w,h);d.pinta?d.pinta(g,w,h,t,e,c._i):g.drawImage(i,0,0,w,h);s._muda=!!d.pinta;return s}
+// a mesma conta do shader, célula por célula no processador, para navegador sem WebGL
+const acaso=(x,y)=>{let h=Math.imul(x|0,374761393)+Math.imul(y|0,668265263)|0;h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296},rampa=(a,b,x)=>{x=lim((x-a)/(b-a));return x*x*(3-2*x)};
+function semGL(c,s,t,e){const w=c.width,h=c.height,cw=c._cw,ch=c._ch,X=Math.ceil(w/cw),Y=Math.ceil(h/ch),[zx,zy,ox,oy]=c._z,[v0,v1,v2,v3]=c._v,d=c._d,[n0,n1]=d.n||[.05,.9],ef=d.ef||0,inv=c._inv,some=c._some??-1,ap=d.ja?2:e/.9*1.15,M=rolo(cw,ch,d.mata?1:0),L=cw*NC;
+ const a=c._a??=document.createElement('canvas');if(a.width!==X||a.height!==Y){a.width=X;a.height=Y}const ag=a.getContext('2d',{willReadFrequently:true});ag.clearRect(0,0,X,Y);ag.drawImage(s,ox*s.width,oy*s.height,zx*s.width*X*cw/w,zy*s.height*Y*ch/h,0,0,X,Y);
+ const A=ag.getImageData(0,0,X,Y).data;if(c._o?.width!==w||c._o.height!==h)c._o=c._g.createImageData(w,h);const O=new Uint32Array(c._o.data.buffer);O.fill(0);
+ const cor=k=>Math.round(k[2]*255)<<16|Math.round(k[1]*255)<<8|Math.round(k[0]*255),CT=cor(c._k),CS=cor(c._sol),CA=cor([.36,.52,1]),r=c._r;
+ for(let y=0;y<Y;y++)for(let x=0;x<X;x++){const ux=(x+.5)*cw/w,uy=(y+.5)*ch/h,vx=ux*zx+ox,vy=uy*zy+oy,H=acaso(x,y);let dx=0,dy=0,luz=0;
+  if(ef===1){const k=Math.max(0,vy-d.hor);dx=Math.sin(vy*120-t*1.7)*.05*k+Math.sin(vy*47+t*.9)*.03*k}
+  else if(ef===2)dx=(Math.sin(t*.55+vx*4)*.6+Math.sin(t*1.3+vx*13+vy*3)*.25)*.02*(1-vy);
+  else if(ef===3){const k=-.012*Math.sin(t*1.4);dx=(vx-.45)*k;dy=(vy-.8)*k}
+  else if(ef===4){const k=.0045*rampa(.25,.9,vy);dx=Math.sin(vy*26+t*1.5)*k;dy=Math.cos(vx*22+t*1.9)*k}
+  else if(ef===5){const b=(vx+vy*.45-t*.09%1*2.2+.35)*7;luz=Math.exp(-b*b)*.4}
+  const i=(lim(Math.round(y+dy/zy*Y),0,Y-1)*X+lim(Math.round(x+dx/zx*X),0,X-1))*4,R=A[i]/255,G=A[i+1]/255,B=A[i+2]/255,mx=Math.max(R,G,B),vivo=mx-Math.min(R,G,B)>=.3,verm=vivo&&R>=B+.16&&R>=G+.16,azul=vivo&&B>=R+.2;
+  let l=lim((R*.3+G*.59+B*.11-n0)/(n1-n0));if(verm)l=lim(mx*.95);else if(azul)l=l*.25+mx*.7125;l+=luz*rampa(.05,.3,l);
+  let g=0;if(r){const a=((x+.5)*cw-r[0]*w)/h,b=((y+.5)*ch-r[1]*h)/h;g=Math.exp(-(a*a+b*b)*60);l+=g*.3*rampa(.02,.2,l)}
+  const mask=(A[i+3]>127)*(v0>=0?rampa(v0,v0+.34,ux):1)*rampa(0,Math.max(.001,v1),uy)*(1-rampa(1-Math.max(.001,v2),1,uy))*(1-v3*(1-rampa(0,.06,Math.min(ux,1-ux)))),q=Math.floor(t*(3+g*9)+H*17);
+  let D=(inv?1-l:l)*mask;if(H>ap)D=0;else if(H>ap-.12)D=acaso(x+q,y+q)*.9*mask;if(D>=.06)D+=(acaso(x+Math.floor(t*2+H*9),y)-.5)*.05;D=lim(D);
+  const col=Math.round(D*47);let al=inv?.5+.5*D:.34+.66*D,fundo=0;if(verm)al=Math.max(.8,D);
+  if(some>=0){const f=acaso(x+911,y+353);if(f>=some)fundo=1;else if(f<some-.16)continue}
+  if(!col&&!fundo)continue;const C=verm?CS:azul?CA:CT,lin=acaso(x+q,y+77)>=.5?ch:0,xf=Math.min(cw,w-x*cw),yf=Math.min(ch,h-y*ch);
+  for(let j=0;j<yf;j++){let o=(y*ch+j)*w+x*cw,m=(lin+j)*L+col*cw;for(let k=0;k<xf;k++,o++,m++){const z=col?M[m]*al:0;
+   if(fundo){const f=z/255;O[o]=0xff000000|Math.round(10+((C>>16&255)-10)*f)<<16|Math.round(8+((C>>8&255)-8)*f)<<8|Math.round(8+((C&255)-8)*f)}else if(z)O[o]=(z<<24|C)>>>0}}}
+ c._g.putImageData(c._o,0,0)}
 function pintar(c,t){if(!c._i||!c.width||!c._z)return;if(!gl&&!ruim)iniciaGL();const d=c._d,e=quieto.matches?9:fixo!==null?t:t-(c._t0??=t),T=quieto.matches?(c._n==='bancada'?pc.t0+2:2):t,g=c._g??=c.getContext('2d'),s=quadro(c,T,e);
- if(ruim){ // sem WebGL: mostra a própria foto em cinza, parada
-  g.clearRect(0,0,c.width,c.height);const z=c._z;g.filter='grayscale(1)';g.drawImage(s,z[2]*s.width,z[3]*s.height,z[0]*s.width,z[1]*s.height,0,0,c.width,c.height);return}
+ if(ruim){try{if(!c._cru)return semGL(c,s,T,e)}catch{c._cru=1} // foto bloqueada (arquivo aberto direto do disco): mostra a foto em cinza
+  g.clearRect(0,0,c.width,c.height);const z=c._z;g.filter='grayscale(1)';g.drawImage(s,z[2]*s.width,z[3]*s.height,z[0]*s.width,z[1]*s.height,0,0,c.width,c.height);g.filter='none';return}
  const w=c.width,h=c.height;if(lona.width<w||lona.height<h){lona.width=Math.max(lona.width,w);lona.height=Math.max(lona.height,h)}
  gl.viewport(0,0,w,h);gl.useProgram(P);gl.activeTexture(gl.TEXTURE0);let x=cacheTex.get(s);if(!x){x=tex(gl.LINEAR);cacheTex.set(s,x);s._novo=1}gl.bindTexture(gl.TEXTURE_2D,x);
  if(s._novo||s._muda){try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,s)}catch{ruim=true;return pintar(c,t)}s._novo=0}
@@ -122,7 +146,7 @@ function pintar(c,t){if(!c._i||!c.width||!c._z)return;if(!gl&&!ruim)iniciaGL();c
  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,3);g.clearRect(0,0,w,h);g.drawImage(lona,0,lona.height-h,w,h,0,0,w,h)}
 const io=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){vis.add(x.target);pintar(x.target,agora())}else vis.delete(x.target)}),{rootMargin:'40px'});
 const ro=new ResizeObserver(l=>l.forEach(x=>{medir(x.target);if(vis.has(x.target))pintar(x.target,agora())}));
-let ult=0;function passo(ms){requestAnimationFrame(passo);if(quieto.matches||fixo!==null||ms-ult<48||document.documentElement.classList.contains('entrando'))return;ult=ms;const t=agora();for(const c of vis)c.isConnected?pintar(c,t):solta(c)}
+let ult=0;function passo(ms){requestAnimationFrame(passo);if(quieto.matches||fixo!==null||ms-ult<(ruim?110:48)||document.documentElement.classList.contains('entrando'))return;ult=ms;const t=agora();for(const c of vis)c.isConnected?pintar(c,t):solta(c)}
 const solta=c=>{vis.delete(c);io.unobserve(c);ro.unobserve(c);const x=c._s&&cacheTex.get(c._s);if(x&&gl){gl.deleteTexture(x);cacheTex.delete(c._s)}};
 requestAnimationFrame(passo);
 addEventListener('pointermove',e=>{for(const c of vis){const r=c.getBoundingClientRect();c._r=[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]}},{passive:true});

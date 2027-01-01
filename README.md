@@ -42,7 +42,7 @@ Every problem has its common causes, steps you can tick off, animated drawings o
 
 The monitor is a photo too. What shows on its screen is painted into the photo first, so the fault becomes letters along with everything else.
 
-The 39 repair drawings are plain ASCII, made by hand in code, because a diagram shows the action better than a photo. Visitors who ask for reduced motion get still frames. Without WebGL, the photos show in grey.
+The 39 repair drawings are plain ASCII, made by hand in code, because a diagram shows the action better than a photo. Visitors who ask for reduced motion get still frames. Without WebGL, the same math runs on the processor, a little slower.
 
 ## Where the fixes come from
 
