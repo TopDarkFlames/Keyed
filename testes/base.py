@@ -54,7 +54,7 @@ class Quadro:
 
 def roda(arq, cena, ate, cursor=None, cliques=(), antes=0, reduzido=False, sintoma=None, celular=False):
     """ate: segundos simulados. cursor: (x, y) de 0 a 1 na foto, a partir de `antes` s. cliques: [(t, x, y)]."""
-    c = _nav.new_context(viewport={'width': 390, 'height': 844} if celular else {'width': 1440, 'height': 900},
+    c = _nav.new_context(locale='pt-BR', viewport={'width': 390, 'height': 844} if celular else {'width': 1440, 'height': 900},
                          reduced_motion='reduce' if reduzido else 'no-preference')
     try:
         g = c.new_page(); erros = []; g.on('pageerror', lambda e: erros.append(str(e)))

@@ -2,9 +2,9 @@
 
 # Keyed
 
-A *keyed* connector only fits one way. So do the joints of 木組み (*kigumi*), Japanese joinery made without nails. Same idea here: each symptom leads to the right tests, in the right order. The site is free, needs no account and is written in Brazilian Portuguese.
+A *keyed* connector only fits one way. So do the joints of 木組み (*kigumi*), Japanese joinery made without nails. Same idea here: each symptom leads to the right tests, in the right order. The site is free, needs no account and comes in English, Brazilian Portuguese and Japanese.
 
-**[Open Keyed](https://topdarkflames.github.io/Keyed/)**
+**[Open Keyed](https://topdarkflames.github.io/Keyed/?lang=en)** ([Português](https://topdarkflames.github.io/Keyed/?lang=pt), [日本語](https://topdarkflames.github.io/Keyed/?lang=ja))
 
 <p>
 <a href="https://topdarkflames.github.io/Keyed/#area-hw"><img src="docs/area-hw.webp" alt="PC parts" width="32.6%"></a>
@@ -48,6 +48,10 @@ The monitor is a photo too. What shows on its screen is painted into the photo f
 
 The 39 repair drawings are plain ASCII, made by hand in code, because a diagram shows the action better than a photo. Visitors who ask for reduced motion get still frames. Without WebGL, the same math runs on the processor, a little slower.
 
+## Three languages
+
+The first visit follows your browser's language, and the switch at the top changes it without losing the steps you ticked. The screens inside the ASCII drawings are translated too. Portuguese is the original text; `idiomas/en.js` and `idiomas/ja.js` hold the rest. Anything missing there falls back to Portuguese. Corrections from native speakers are welcome.
+
 ## Where the fixes come from
 
 106 of the 136 problems link to a page on the subject from Microsoft, a manufacturer or the system's own documentation. The other 30 are general repair practice, and their pages say so. Found a mistake? [Open an issue](https://github.com/TopDarkFlames/Keyed/issues).
@@ -66,6 +70,7 @@ Plain HTML, CSS and JavaScript, with no dependencies and no build step.
 | `index.html` | Page structure |
 | `estilo.css`, `fontes.css` | Layout, frames made of `+ - \|`, colours and fonts |
 | `fotos.js` | Turns photos into letters: shader, scenes and the monitor |
+| `idioma.js`, `idiomas/` | Language switch and the English and Japanese texts |
 | `cenas/` | The 3D PC and how each photo reacts to the cursor and clicks |
 | `testes/` | Browser tests: `python3 testes/teste_site.py` (needs Playwright and Chrome) |
 | `ascii.js` | Small grid engine for the repair drawings |

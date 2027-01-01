@@ -4,8 +4,8 @@ const R=String.raw,cic=(t,f=0)=>(t+f)%5,vai=(c,a,b)=>{const v=Math.max(0,Math.mi
 const sombra=(q,x,y,w,h)=>{for(let j=1;j<=h;j++)for(let i=2;i<w+2;i++)if(j===h||i>=w)q.um(x+i,y+j,':','f')};
 const faixa=(q,x,y,w,h=1,b='a')=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++)q.um(x+i,y+j,' ','p',b)};
 // janela: moldura em tinta, barra de título de "=" e sombra pontilhada
-const janela=(q,titulo,x=0,y=0,w=54,h=17,bot='[_][x]')=>{sombra(q,x,y,w,h);q.caixa(x,y,w,h);for(let i=1;i<w-1;i++)q.um(x+i,y,'=','k');q.p(x+2,y,`¬${titulo.replace(/ /g,'¬')}¬`);q.p(x+3,y,titulo);if(bot)q.p(x+w-bot.length-2,y,bot)};
-const botao=(q,x,y,s,on,ap)=>{const w=s.length+4;if(on){faixa(q,x,y,w,3);q.p(x+2,y+1,s,'p');if(ap)for(let i=0;i<w;i++)q.um(x+i,y+2,'_','p')}else{q.caixa(x,y,w,3,'m');q.p(x+2,y+1,s,'m')}};
+const janela=(q,titulo,x=0,y=0,w=54,h=17,bot='[_][x]')=>{titulo=ASCII.tr(titulo);sombra(q,x,y,w,h);q.caixa(x,y,w,h);for(let i=1;i<w-1;i++)q.um(x+i,y,'=','k');q.p(x+2,y,'¬'.repeat(ASCII.larg(titulo)+2));q.p(x+3,y,titulo);if(bot)q.p(x+w-bot.length-2,y,bot)};
+const botao=(q,x,y,s,on,ap)=>{const w=ASCII.larg(ASCII.tr(s))+4;if(on){faixa(q,x,y,w,3);q.p(x+2,y+1,s,'p');if(ap)for(let i=0;i<w;i++)q.um(x+i,y+2,'_','p')}else{q.caixa(x,y,w,3,'m');q.p(x+2,y+1,s,'m')}};
 // cursor do mouse: a ponta é (x,y). clique de 0 a 1 solta faíscas
 const cursor=(q,x,y,clique=0)=>{x=Math.round(x);y=Math.round(y);['|\\','|#\\','|##\\',"'^\\\\"].forEach((l,j)=>[...l].forEach((ch,i)=>q.um(x+i,y+j,ch,'k','p')));if(clique>0&&clique<1)for(const[i,j,ch]of[[-3,-1,'\\'],[0,-1,'|'],[3,-1,'/'],[-4,0,'-'],[-3,0,'-']]){const n=(y+j)*q.C+x+i;if(q.c[n]===' ')q.um(x+i,y+j,ch,q.b[n]==='a'?'p':'a')}};
 // terminal: [início, linha, texto, cor, aviso]. Com aviso (prompt) o texto é digitado
@@ -28,7 +28,7 @@ bios(q,t){const c=cic(t),s=c>1.5;janela(q,'BIOS / UEFI',0,0,54,17,'');
 
 recuperacao(q,t){const c=cic(t),k=vai(c,.3,1.5),on=c>1.3;janela(q,'Opções avançadas',0,0,54,17,'');
  const I=['{+}','<<<','>_','-KB','[*]','UEFI'];
- [['Reparo de','Inicialização'],['Restauração','do Sistema'],['Prompt de','Comando'],['Desinstalar','Atualizações'],['Configurações','de Inicialização'],['Configurações','de Firmware']].forEach((l,i)=>{const x=2+i%2*26,y=2+(i>>1)*5,h=!i&&on;
+ [['Reparo de','Inicialização'],['Restauração','do Sistema'],['Prompt de','Comando'],['Desinstalar','Atualizações'],['Configurações','de Inicialização'],['Configurações','de Firmware']].forEach((l,i)=>{l=ASCII.tr(l.join('|')).split('|');const x=2+i%2*26,y=2+(i>>1)*5,h=!i&&on;
   q.caixa(x,y,24,4,i?'m':'a');if(h)faixa(q,x,y,24,4);q.p(x+2,y+1,I[i],h?'p':'m');l.forEach((s,j)=>q.p(x+7,y+1+j,s,h?'p':i?'m':'a'))});
  cursor(q,40-35*k,11-7*k,c>1.5&&c<2?.5:0)},
 
@@ -80,7 +80,7 @@ disco(q,t){const c=cic(t),n=Math.max(0,Math.min(3,Math.floor((c-.3)/.5))),z=vai(
  q.p(3,2,'Disco C:','k');q.p(14,2,z>.5?'agora com espaço livre':'quase cheio','a');
  const T=[6,3,6];let s=0;for(let i=0;i<n;i++)s+=T[i];const cheio=46,tira=cheio-s;for(let j=0;j<2;j++)for(let i=0;i<48;i++){const li=i>=tira&&i<cheio,g=li&&i>=cheio-s*z;q.um(3+i,4+j,i>=cheio||g?'.':li?'%':'#',i>=cheio||g?'f':li?'a':'k')}
  q.p(3,6,z>.5?'livre: 37 GB':'livre:  2 GB de 238 GB','m');
- [['Arquivos temporários','14 GB'],['Lixeira',' 7 GB'],['Downloads antigos','14 GB']].forEach(([a,b],i)=>{const y=8+i*2,h=n>i;q.p(3,y,h?'[x]':'[ ]',h?'a':'m');q.p(8,y,a,h?'k':'m');for(let x=8+a.length+1;x<30;x++)q.um(x,y,'.','f');q.p(31,y,b,h?'a':'m')});
+ [['Arquivos temporários','14 GB'],['Lixeira',' 7 GB'],['Downloads antigos','14 GB']].forEach(([a,b],i)=>{const y=8+i*2,h=n>i;q.p(3,y,h?'[x]':'[ ]',h?'a':'m');q.p(8,y,a,h?'k':'m');for(let x=9+ASCII.larg(ASCII.tr(a));x<30;x++)q.um(x,y,'.','f');q.p(31,y,b,h?'a':'m')});
  botao(q,40,12,'Remover',n>2,c>3.3&&c<3.6);
  const a=vai(c,2.3,3.2),y=8+Math.min(2,Math.max(0,(c-.6)/.5))*2;c<4.6&&cursor(q,4+45*a,y+1,c>3.2&&c<3.6?.5:0)},
 
@@ -169,11 +169,11 @@ papel(q,t){const c=cic(t),n=1+Math.round(vai(c,.4,2)*4);
 
 fila(q,t){const c=cic(t),k=vai(c,.5,1.6);janela(q,'Fila de impressão');q.p(3,2,'Documento','m');q.p(28,2,'Status','m');q.p(44,2,'Pág.','m');for(let i=2;i<52;i++)q.um(i,3,'-','f');
  const some=c>3.4;[['Trabalho.pdf','Erro','3'],['Foto.jpg','Na fila','1'],['Boleto.pdf','Na fila','1']].forEach(([a,b,n],i)=>{const y=[5,8,10][i]-(some&&i?2:0);if(!i&&some)return;if(!i)faixa(q,2,4,50,3);else q.p(3,y+1,'- '.repeat(24),'f');const k=i?'m':'p';q.p(3,y,a,k);q.p(28,y,some&&i===1?'Imprimindo':i?b:'! '+b,i?k:'p');q.p(45,y,n,k)});
- botao(q,3,12,'Cancelar documento',c>1.5,c>1.7&&c<2.1);if(c<=1.5){q.caixa(3,12,22,3,'a');q.p(5,13,'Cancelar documento','a')}
+ botao(q,3,12,'Cancelar documento',c>1.5,c>1.7&&c<2.1);if(c<=1.5){q.caixa(3,12,ASCII.larg(ASCII.tr('Cancelar documento'))+4,3,'a');q.p(5,13,'Cancelar documento','a')}
  q.p(29,13,some?'a fila voltou a andar':'ele trava os outros',some?'k':'m');cursor(q,40-17*k,9+5*k,c>1.7&&c<2.2?.5:0)},
 
 cabeca(q,t){const c=cic(t),y=2+Math.min(16,Math.max(0,c-.2)*7.4),S=ASCII.sorte(7);
- for(const x of[0,33]){q.caixa(x,0,22,18,'m');const s=x?'depois':'antes';q.p(x+2,0,`¬¬${s.replace(/./g,'¬')}¬¬`);q.p(x+4,0,s,x?'a':'k')}
+ for(const x of[0,33]){q.caixa(x,0,22,18,'m');const s=x?'depois':'antes';q.p(x+2,0,'¬'.repeat(ASCII.larg(ASCII.tr(s))+4));q.p(x+4,0,s,x?'a':'k')}
  ['k','z','b','o'].forEach((k,i)=>{for(let j=0;j<3;j++)for(let a=0;a<16;a++){const r=S(),yy=2+i*4+j,fal=j===1&&i!==2||r<.28||i===2&&j!==1&&a>8;if(!fal)q.um(3+a,yy,r<.5?':':'#',r<.5?'f':k);if(yy<y-1||yy<y&&a<(y%1)*16)q.um(36+a,yy,'#',k)}});
  if(y<17){q.limpa(34,Math.floor(y),20,1);const z=34+Math.round((Math.sin(t*9)+1)*7);q.p(z,Math.floor(y),'[####]','a')}
  q.pc(27.5,6,'limpeza','k');q.d(24,8,R`

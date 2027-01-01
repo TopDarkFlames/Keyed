@@ -9,7 +9,7 @@ JANELA = (.18, .37, .375, .665)  # caixa da janela redonda
 
 def quadros(cena, passos):
     """Chama pinta com tempos livres: [(t, cursor ou None, clique ou None)]. Serve para saltos e para o cursor que sai."""
-    c = base._nav.new_context(viewport={'width': 1440, 'height': 900})
+    c = base._nav.new_context(locale='pt-BR', viewport={'width': 1440, 'height': 900})
     try:
         g = c.new_page(); g.goto(f'http://localhost:{base._srv.server_port}/#sintomas'); g.wait_for_function('()=>typeof FOTO!=="undefined"')
         r = g.evaluate("""async([cena,passos])=>{await new Promise((r,x)=>{const s=document.createElement('script');s.src='cenas/casa.js';s.onload=r;s.onerror=()=>x(Error('falta cenas/casa.js'));document.body.append(s)});
@@ -90,7 +90,7 @@ def teste_lin_toque_sem_cursor_abre_passagem():
     assert b > a + .12, f'brilho {a:.3f} -> {b:.3f}'
 
 def teste_win_tatame_aparece_no_site():
-    c = base._nav.new_context(viewport={'width': 1440, 'height': 900})
+    c = base._nav.new_context(locale='pt-BR', viewport={'width': 1440, 'height': 900})
     try:
         g = c.new_page(); g.goto(f'http://localhost:{base._srv.server_port}/#sintomas'); g.add_script_tag(path=base.RAIZ + '/cenas/casa.js')
         y, alt = g.evaluate("async()=>{const c=document.createElement('canvas');c.dataset.foto='win';c.style.cssText='position:fixed;left:0;top:0;width:1200px;height:480px';document.body.append(c);await FOTO.prepara(c);return[c._z[3],c._z[1]]}")

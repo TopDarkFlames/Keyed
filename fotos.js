@@ -9,7 +9,7 @@ const pc={i:0,t0:0},FOCO={ventoinha:[.45,.36],painel:[.5,.3],pilha:[.5,.5]};
 
 // ---------- cenas: pintam um quadro de 720 de largura; cor viva (vermelho, azul) passa para as letras ----------
 const disco=(g,x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
-const dizer=(g,s,x,y,px,c='#fff',f='"M PLUS 1 Code"',w=700)=>{g.font=`${w} ${px}px ${f}`;g.fillStyle=c;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)};
+const dizer=(g,s,x,y,px,c='#fff',f='"M PLUS 1 Code","Texto JA"',w=700)=>{s=ASCII.tr(s);g.font=`${w} ${px}px ${f}`;g.fillStyle=c;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)};
 // o que o monitor mostra em cada sintoma: caixa de 380x264, origem no canto da tela
 const olhos=(g,x,f)=>{for(const a of[120,260])f(a+x)};
 const TELA=[

@@ -11,7 +11,7 @@ base.Quadro = Quadro
 
 def pc(ate, **k): return roda('pc', 'pc', ate, **k)
 def pagina(js, tam=(1440, 900)):
-    c = base._nav.new_context(viewport={'width': tam[0], 'height': tam[1]})
+    c = base._nav.new_context(locale='pt-BR', viewport={'width': tam[0], 'height': tam[1]})
     try:
         g = c.new_page(); g.goto(f'http://localhost:{base._srv.server_port}/#sintomas'); g.wait_for_timeout(300)
         g.add_script_tag(url='cenas/pc.js') if not g.evaluate('()=>typeof PC3D!=="undefined"') else None

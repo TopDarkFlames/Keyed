@@ -24,7 +24,7 @@ CENAS.entrada={f:['junta1','junta2','torii'],tela:1,n:[0,1],pinta(g,w,h,t,e,[a,b
 let caixa=null;
 function fecha(){if(!caixa)return;caixa.remove();caixa=null;raiz.classList.remove('entrando')}
 function abre(){
- if(caixa)return;caixa=document.createElement('div');caixa.id='entrada';const c=document.createElement('canvas'),b=document.createElement('button');b.type='button';b.textContent='Pular';c.dataset.foto='entrada';c.dataset.fs='11';c.dataset.fsm='8';c.setAttribute('aria-hidden','true');c._some=0;caixa.append(c,b);document.body.append(caixa);raiz.classList.add('entrando');caixa.onclick=fecha;
+ if(caixa)return;caixa=document.createElement('div');caixa.id='entrada';const c=document.createElement('canvas'),b=document.createElement('button');b.type='button';b.textContent=_('Pular');c.dataset.foto='entrada';c.dataset.fs='11';c.dataset.fsm='8';c.setAttribute('aria-hidden','true');c._some=0;caixa.append(c,b);document.body.append(caixa);raiz.classList.add('entrando');caixa.onclick=fecha;
  const minha=caixa,limite=setTimeout(()=>{if(!c._i&&caixa===minha)fecha()},2500); // rede lenta: não segura a página
  FOTO.prepara(c).then(()=>{clearTimeout(limite);if(!c._i)return minha===caixa&&fecha();const t0=performance.now()/1000;let ult=0;
   (function q(ms){if(caixa!==minha)return;const e=performance.now()/1000-t0;if(e>=T.fim)return fecha();if(ms-ult>38){ult=ms;c._t0=FOTO.agora()-e;c._some=e<T.some?0:fase(e,T.some,T.fim)*1.2;FOTO.pintar(c,FOTO.agora())}requestAnimationFrame(q)})(0)});

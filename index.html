@@ -6,44 +6,47 @@
 <meta name="claude:search" content="Guia gratuito em português para resolver problemas de PC, notebook, Windows, Linux, rede e impressora. A pessoa busca o sintoma ou abre uma gaveta do armário, vê o PC encenar o defeito e segue passos marcáveis, com desenhos animados e comandos explicados. Visual japonês em preto, com fotos reais convertidas em caracteres animados (arte ASCII). Manual de manutenção, solução de problemas, suporte técnico.">
 <meta name="description" content="Guia gratuito para resolver problemas de PC, notebook, Windows, Linux, rede e impressora, com passos curtos e ilustrados.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="alternate" hreflang="pt-BR" href="https://topdarkflames.github.io/Keyed/?lang=pt"><link rel="alternate" hreflang="en" href="https://topdarkflames.github.io/Keyed/?lang=en"><link rel="alternate" hreflang="ja" href="https://topdarkflames.github.io/Keyed/?lang=ja"><link rel="alternate" hreflang="x-default" href="https://topdarkflames.github.io/Keyed/">
 <link rel="preload" href="fontes/code-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fontes/shippori.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fotos/torii.webp" as="image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23c8321f' d='M0 0h32v32H0z'/%3E%3Cpath stroke='%23f4f4f1' stroke-width='3' d='M7 11l18-2M6 19l20-2M14 4l4 24'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="fontes.css?v=9">
-<link rel="stylesheet" href="estilo.css?v=9">
+<link rel="stylesheet" href="fontes.css?v=10">
+<link rel="stylesheet" href="estilo.css?v=10">
 </head>
 <body>
-<script src="ascii.js?v=9"></script>
-<script src="fotos.js?v=9"></script>
-<script src="desenhos.js?v=9"></script>
-<script src="telas.js?v=9"></script>
-<script src="cenas/pc.js?v=9"></script>
-<script src="cenas/pecas.js?v=9"></script>
-<script src="cenas/casa.js?v=9"></script>
-<script src="cenas/mar.js?v=9"></script>
-<script src="cenas/mesa.js?v=9"></script>
-<script src="entrada.js?v=9"></script>
+<script src="idioma.js?v=10"></script>
+<script src="ascii.js?v=10"></script>
+<script src="fotos.js?v=10"></script>
+<script src="desenhos.js?v=10"></script>
+<script src="telas.js?v=10"></script>
+<script src="cenas/pc.js?v=10"></script>
+<script src="cenas/pecas.js?v=10"></script>
+<script src="cenas/casa.js?v=10"></script>
+<script src="cenas/mar.js?v=10"></script>
+<script src="cenas/mesa.js?v=10"></script>
+<script src="entrada.js?v=10"></script>
 <header class="barra"><a class="marca" href="#inicio"><span class="selo" lang="ja" aria-hidden="true">キード</span>Keyed</a>
- <nav aria-label="Principal"><a href="#sintomas">Sintomas</a><a href="#lista">Problemas</a><a href="#antes">Segurança</a><a href="#duvidas">Dúvidas</a></nav>
- <a class="port" href="https://topdarkflames.github.io/">Meu portfólio</a></header>
+ <nav aria-label="Principal"><a data-t href="#sintomas">Sintomas</a><a data-t href="#lista">Problemas</a><a data-t href="#antes">Segurança</a><a data-t href="#duvidas">Dúvidas</a></nav>
+ <a data-t class="port" href="https://topdarkflames.github.io/">Meu portfólio</a>
+ <div class="linguas" role="group" aria-label="Idioma"><a href="?lang=pt" lang="pt-BR" hreflang="pt-BR" aria-label="Português">PT</a><a href="?lang=en" lang="en" hreflang="en" aria-label="English">EN</a><a href="?lang=ja" lang="ja" hreflang="ja">日本語</a></div></header>
 
 <main id="casa">
  <section class="abre" id="inicio">
   <canvas data-foto="pc" data-fs="7" data-fsm="5" role="button" tabindex="0" aria-label="PC em 3D feito de letras. Ative para ver a próxima peça"></canvas>
   <p class="peca" aria-live="polite">Toque no PC</p>
   <div class="abre-t">
-  <h1>Conserte seu PC<br> pelo sintoma</h1>
+  <h1 data-t>Conserte seu PC<br> pelo sintoma</h1>
   <div class="abre-b">
-   <p class="lead">Guia gratuito com 136 problemas de PC, notebook, Windows, Linux, rede e impressora, resolvidos em passos curtos.</p>
-   <form class="busca" role="search"><label class="so" for="q">O que está acontecendo?</label><span aria-hidden="true">&gt;</span><input id="q" type="search" autocomplete="off" placeholder="tela azul_"><button class="bt">Buscar</button><div id="sug" hidden></div></form>
+   <p data-t class="lead">Guia gratuito com 136 problemas de PC, notebook, Windows, Linux, rede e impressora, resolvidos em passos curtos.</p>
+   <form class="busca" role="search"><label data-t class="so" for="q">O que está acontecendo?</label><span aria-hidden="true">&gt;</span><input id="q" type="search" autocomplete="off" placeholder="tela azul_"><button data-t class="bt">Buscar</button><div id="sug" hidden></div></form>
   </div></div>
  </section>
 
  <section class="res" id="resultados" hidden></section>
 
  <section class="tri" id="sintomas">
-  <div class="tri-t"><h2>O que acontece ao&nbsp;ligar?</h2><p>Abra a gaveta do seu caso. O monitor mostra o defeito.</p><b class="kj" lang="ja" aria-hidden="true">症状</b></div>
+  <div class="tri-t"><h2 data-t>O que acontece ao&nbsp;ligar?</h2><p data-t>Abra a gaveta do seu caso. O monitor mostra o defeito.</p><b class="kj" lang="ja" aria-hidden="true">症状</b></div>
   <canvas data-foto="bancada" data-fs="7" data-fsm="5" data-v="-1,.06,.08,1" role="img" aria-label="Foto de um monitor antigo feita de letras. A tela mostra o sintoma escolhido"></canvas>
   <div class="tansu" id="pinos" role="group" aria-label="O que acontece ao ligar"></div>
   <div class="placa" id="placa" aria-live="polite"></div>
@@ -53,32 +56,32 @@
 
  <section class="como papel">
   <b class="kj" lang="ja" aria-hidden="true">順番</b>
-  <h2 data-r>Um teste por&nbsp;vez</h2>
-  <p class="lead" data-r style="--i:1">Trocar peça no palpite custa caro. Cada página vai do teste mais fácil e barato ao mais trabalhoso, e você marca o que já fez.</p>
+  <h2 data-t data-r>Um teste por&nbsp;vez</h2>
+  <p data-t class="lead" data-r style="--i:1">Trocar peça no palpite custa caro. Cada página vai do teste mais fácil e barato ao mais trabalhoso, e você marca o que já fez.</p>
   <canvas data-foto="passos" data-fs="7" data-fsm="5" data-caber role="img" aria-label="Mãos montam um encaixe japonês de madeira, peça por peça"></canvas>
   <div class="funil"><div data-r><pre aria-hidden="true">[?][?][?][?]
 [?][?][?][?]
-[?][?][?][?]</pre><h3>Sintoma</h3><p>Muitas causas possíveis, todas misturadas. Você só sabe o que está vendo.</p></div><div data-r style="--i:1"><pre aria-hidden="true">[x][x][?][x]
-[x][?][x][x]</pre><h3>Teste</h3><p>Uma verificação de cada vez, na ordem. Cada resultado elimina uma parte.</p></div><div data-r style="--i:2"><pre aria-hidden="true">[!]</pre><h3>Causa</h3><p>Sobra uma resposta clara: o que ajustar, reinstalar ou trocar.</p></div></div>
+[?][?][?][?]</pre><h3 data-t>Sintoma</h3><p data-t>Muitas causas possíveis, todas misturadas. Você só sabe o que está vendo.</p></div><div data-r style="--i:1"><pre aria-hidden="true">[x][x][?][x]
+[x][?][x][x]</pre><h3 data-t>Teste</h3><p data-t>Uma verificação de cada vez, na ordem. Cada resultado elimina uma parte.</p></div><div data-r style="--i:2"><pre aria-hidden="true">[!]</pre><h3 data-t>Causa</h3><p data-t>Sobra uma resposta clara: o que ajustar, reinstalar ou trocar.</p></div></div>
  </section>
 
  <section class="antes" id="antes">
-  <div class="antes-t"><b class="kj" lang="ja" aria-hidden="true">安全</b><h2 data-r>Antes de abrir o&nbsp;PC</h2>
-  <ul data-r style="--i:1"><li><b>Copie seus arquivos.</b> Faça isso antes de qualquer reparo, mesmo os simples.</li><li><b>Tire da tomada.</b> Depois, segure o botão de ligar por 10 segundos.</li><li><b>Encoste no metal do gabinete.</b> Isso descarrega a eletricidade estática do corpo.</li><li><b>Nunca abra a fonte.</b> Ela guarda carga mesmo desligada.</li><li><b>Pare se houver fumaça, choque ou bateria inchada.</b> Procure uma assistência.</li></ul>
-  <a class="bt" href="#montagem-segura" data-r style="--i:2">Ver o passo a passo</a></div>
+  <div class="antes-t"><b class="kj" lang="ja" aria-hidden="true">安全</b><h2 data-t data-r>Antes de abrir o&nbsp;PC</h2>
+  <ul data-r style="--i:1"><li data-t><b>Copie seus arquivos.</b> Faça isso antes de qualquer reparo, mesmo os simples.</li><li data-t><b>Tire da tomada.</b> Depois, segure o botão de ligar por 10 segundos.</li><li data-t><b>Encoste no metal do gabinete.</b> Isso descarrega a eletricidade estática do corpo.</li><li data-t><b>Nunca abra a fonte.</b> Ela guarda carga mesmo desligada.</li><li data-t><b>Pare se houver fumaça, choque ou bateria inchada.</b> Procure uma assistência.</li></ul>
+  <a data-t class="bt" href="#montagem-segura" data-r style="--i:2">Ver o passo a passo</a></div>
   <canvas data-foto="antes" data-fs="7" data-fsm="5" data-v="-1,.08,.08,1" role="img" aria-label="Mão segura um pente de memória sobre uma placa-mãe"></canvas>
  </section>
 
  <section class="duv" id="duvidas">
-  <h2 data-r>Dúvidas comuns</h2><b class="kj" lang="ja" aria-hidden="true">質問</b>
+  <h2 data-t data-r>Dúvidas comuns</h2><b class="kj" lang="ja" aria-hidden="true">質問</b>
   <canvas data-foto="retrato" data-fs="7" data-fsm="5" data-caber role="img" aria-label="Boneco daruma, com um olho pintado e outro em branco"></canvas>
   <div class="duv-r">
-   <details name="d" open><summary>De onde vêm as soluções?</summary><p id="origem"></p></details>
-   <details name="d"><summary>Preciso entender de informática?</summary><p>Não. Os passos começam pelo que não exige abrir nada: cabo, tomada, reiniciar. Quando é preciso abrir o PC, há um desenho da ação.</p></details>
-   <details name="d"><summary>Posso copiar os comandos?</summary><p>Sim, e cada um diz para que serve. Leia essa linha antes. Se o comando tem uma letra de disco ou nome de exemplo, troque pelo seu.</p></details>
-   <details name="d"><summary>Vou perder meus arquivos?</summary><p>A maioria dos passos não mexe neles. Os que podem apagar algo trazem um aviso de atenção no começo da página. Mesmo assim, faça uma cópia antes.</p></details>
-   <details name="d"><summary>Serve para qualquer marca?</summary><p>Sim para a lógica dos testes. Teclas, menus e pinos mudam entre marcas, por isso alguns passos pedem para olhar o manual do seu modelo.</p></details>
-   <details name="d"><summary>E se nada resolver?</summary><p>Leve à assistência a lista do que você já testou. Isso evita pagar por um diagnóstico que já está meio feito.</p></details>
+   <details name="d" open><summary data-t>De onde vêm as soluções?</summary><p id="origem"></p></details>
+   <details name="d"><summary data-t>Preciso entender de informática?</summary><p data-t>Não. Os passos começam pelo que não exige abrir nada: cabo, tomada, reiniciar. Quando é preciso abrir o PC, há um desenho da ação.</p></details>
+   <details name="d"><summary data-t>Posso copiar os comandos?</summary><p data-t>Sim, e cada um diz para que serve. Leia essa linha antes. Se o comando tem uma letra de disco ou nome de exemplo, troque pelo seu.</p></details>
+   <details name="d"><summary data-t>Vou perder meus arquivos?</summary><p data-t>A maioria dos passos não mexe neles. Os que podem apagar algo trazem um aviso de atenção no começo da página. Mesmo assim, faça uma cópia antes.</p></details>
+   <details name="d"><summary data-t>Serve para qualquer marca?</summary><p data-t>Sim para a lógica dos testes. Teclas, menus e pinos mudam entre marcas, por isso alguns passos pedem para olhar o manual do seu modelo.</p></details>
+   <details name="d"><summary data-t>E se nada resolver?</summary><p data-t>Leve à assistência a lista do que você já testou. Isso evita pagar por um diagnóstico que já está meio feito.</p></details>
   </div>
  </section>
 </main>
@@ -86,12 +89,13 @@
 
 <footer>
  <a class="nome" href="#inicio" aria-label="Keyed, voltar ao início"><canvas data-foto="nome" data-fs="8" data-fsm="5"></canvas></a>
- <div class="pe"><div class="pe-i"><b class="kj" lang="ja" aria-hidden="true">木組み</b><p class="lead">Keyed é o conector que só entra de um jeito. Como nos encaixes de madeira do Japão, o conserto certo também.</p></div>
+ <div class="pe"><div class="pe-i"><b class="kj" lang="ja" aria-hidden="true">木組み</b><p data-t class="lead">Keyed é o conector que só entra de um jeito. Como nos encaixes de madeira do Japão, o conserto certo também.</p></div>
  <nav aria-label="Áreas" id="pe-areas"></nav>
- <div class="cred"><p>Feito por <a href="https://topdarkflames.github.io/">TopDarkFlames</a>. Fotos de licença livre, viradas em letras por código próprio. <button type="button" id="rever">Rever a entrada</button></p><p>Código aberto sob a <a href="https://opensource.org/license/mit">licença MIT</a>. Site independente, sem ligação com as marcas citadas.</p><p>Letras: M PLUS 1 Code, Shippori Mincho e Yuji Syuku, sob a <a href="https://openfontlicense.org">licença OFL</a>.</p></div></div>
- <details class="fts"><summary>Créditos das fotos</summary><p>Todas foram recortadas, algumas perderam o fundo ou a cor, e aparecem convertidas em caracteres. As versões alteradas das fotos CC BY-SA seguem a mesma licença.</p><ul><li><a href="https://www.rawpixel.com/image/5911361/image-background-public-domain-free">Free Shirahige Shrine torii gate</a> (CC0, rawpixel)</li><li><a href="https://commons.wikimedia.org/wiki/File:Pravetz_8_Monitor_01.jpg">Pravetz 8 Monitor 01</a>, de DemieK07 (<a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a>, Wikimedia Commons)</li><li><a href="https://www.flickr.com/photos/114203744@N07/15105212517">Chidori Joint - Step 2</a>, de mattriley89 (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, Flickr)</li><li><a href="https://www.flickr.com/photos/114203744@N07/15268731526">Chidori Joint - Step 3</a>, de mattriley89 (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, Flickr)</li><li><a href="https://stocksnap.io/photo/technology-motherboard-PUWNNLCU1C">Technology Motherboard</a>, de Lenharth Systems (CC0, StockSnap)</li><li><a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/186624326">Hand holds RAM module above a computer motherboard illuminated by vibrant red and blue li…</a>, de Shixart1985 (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, Wikimedia Commons)</li><li><a href="https://www.rawpixel.com/image/6024169/photo-image-public-domain-waves-beach">Large waves crashing lighthouse</a> (CC0, rawpixel)</li><li><a href="https://commons.wikimedia.org/w/index.php?curid=75932740">Bamboo forest arashiyama</a>, de Helito (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, Wikimedia Commons)</li><li><a href="https://commons.wikimedia.org/wiki/File:Genkoan-Windows.jpg">Genkoan-Windows</a>, de Fg2 (domínio público, Wikimedia Commons)</li><li><a href="https://commons.wikimedia.org/w/index.php?curid=58758717">「富嶽三十六景 凱風快晴」</a>, de Katsushika Hokusai (CC0, Wikimedia Commons)</li><li><a href="https://commons.wikimedia.org/w/index.php?curid=14940088">Daruma Doll</a>, de Brücke-Osteuropa (CC0, Wikimedia Commons)</li><li><a href="https://commons.wikimedia.org/w/index.php?curid=40604675">Sleeping cat (8610440548)</a>, de Moyan Brenn from Italy (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, Wikimedia Commons)</li><li><a href="https://www.rawpixel.com/image/3296889/free-photo-image-waves-sea-adventure">black white photo ocean waves</a> (CC0, rawpixel)</li><li><a href="https://www.rawpixel.com/image/6022521/laptop-the-dark-free-public-domain-cc0-image">Laptop dark</a> (CC0, rawpixel)</li><li><a href="https://www.flickr.com/photos/71318001@N00/4981240522">Q-Connector for Puzzle Lovers</a>, de Borogove (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, Flickr)</li><li><a href="https://commons.wikimedia.org/wiki/File:2023_Z%C5%82%C4%85cze_zasilania_ATX.jpg">2023 Złącze zasilania ATX</a>, de Jacek Halicki (<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, Wikimedia Commons)</li><li><a href="https://stocksnap.io/photo/computer-ram-52KJ8KZGWY">Computer Ram</a>, de Charlie Belvin Designs (CC0, StockSnap)</li><li><a href="https://commons.wikimedia.org/w/index.php?curid=115326937">Cooler Master Hyper 212 EVO - CPU Cooler with 120mm PWM Fan (RR-212E-20PK-R2)</a>, de osman gucel (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, Wikimedia Commons)</li><li><a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/106247206">Be quiet! BQT L7-350W-1166</a>, de Raimond Spekking (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, Wikimedia Commons)</li><li><a href="https://commons.wikimedia.org/w/index.php?curid=19623983">Vertex 2 Solid State Drive by OCZ-top oblique PNr°0307</a>, de D-Kuru (<a href="https://creativecommons.org/licenses/by-sa/3.0/at/deed.en">CC BY-SA 3.0</a>, Wikimedia Commons)</li><li><a href="https://commons.wikimedia.org/w/index.php?curid=18779931">ASUS NVIDIA GeForce 210 silent graphics card with HDMI</a>, de Joydeep (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, Wikimedia Commons)</li><li><a href="https://commons.wikimedia.org/w/index.php?curid=45051418">CR2032 battery, KTS-2728</a>, de Raimond Spekking (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, Wikimedia Commons)</li><li><a href="https://stocksnap.io/photo/mac-apple-JMEFRNTQ1F">Mac Apple</a>, de Jess Watters (CC0, StockSnap)</li><li><a href="https://commons.wikimedia.org/w/index.php?curid=47215792">HDMI Cable</a>, de Kannan shanmugam,shanmugam studio, Kollam (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, Wikimedia Commons)</li><li><a href="https://commons.wikimedia.org/w/index.php?curid=2680198">La Fonera 29 rear antenna connector flat Ethernet cable</a>, de Didier Misson (<a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>, Wikimedia Commons)</li><li><a href="https://commons.wikimedia.org/w/index.php?curid=143899143">TP-Link Archer A6 Router (v4) - Back Side</a>, de Paowee (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, Wikimedia Commons)</li><li><a href="https://www.rawpixel.com/image/3295250/free-photo-image-creative-commons-cc0-computer">Close-up head open hard drive</a> (CC0, rawpixel)</li><li><a href="https://www.rawpixel.com/image/5963787/free-public-domain-cc0-photo">Untitled</a> (CC0, rawpixel)</li><li><a href="https://commons.wikimedia.org/w/index.php?curid=7119117">Webcam On Laptop</a>, de Sushiflinger (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, Wikimedia Commons)</li><li><a href="https://commons.wikimedia.org/w/index.php?curid=5159765">PC Mass storage device USB flash drives</a>, de user:健ちゃん (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, Wikimedia Commons)</li><li><a href="https://www.rawpixel.com/image/6033510/electrical-cable-free-public-domain-cc0-photo">Electrical cable</a> (CC0, rawpixel)</li></ul></details>
+ <div class="cred"><p data-t>Feito por <a href="https://topdarkflames.github.io/">TopDarkFlames</a>. Fotos de licença livre, viradas em letras por código próprio. <button type="button" id="rever">Rever a entrada</button></p><p data-t>Código aberto sob a <a href="https://opensource.org/license/mit">licença MIT</a>. Site independente, sem ligação com as marcas citadas.</p><p data-t>Letras: M PLUS 1 Code, Shippori Mincho e Yuji Syuku, sob a <a href="https://openfontlicense.org">licença OFL</a>.</p></div></div>
+ <details class="fts"><summary data-t>Créditos das fotos</summary><p data-t>Todas foram recortadas, algumas perderam o fundo ou a cor, e aparecem convertidas em caracteres. As versões alteradas das fotos CC BY-SA seguem a mesma licença.</p><ul><li><a href="https://www.rawpixel.com/image/5911361/image-background-public-domain-free">Free Shirahige Shrine torii gate</a> (CC0, rawpixel)</li><li><a href="https://commons.wikimedia.org/wiki/File:Pravetz_8_Monitor_01.jpg">Pravetz 8 Monitor 01</a>, de DemieK07 (<a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a>, Wikimedia Commons)</li><li><a href="https://www.flickr.com/photos/114203744@N07/15105212517">Chidori Joint - Step 2</a>, de mattriley89 (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, Flickr)</li><li><a href="https://www.flickr.com/photos/114203744@N07/15268731526">Chidori Joint - Step 3</a>, de mattriley89 (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, Flickr)</li><li><a href="https://stocksnap.io/photo/technology-motherboard-PUWNNLCU1C">Technology Motherboard</a>, de Lenharth Systems (CC0, StockSnap)</li><li><a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/186624326">Hand holds RAM module above a computer motherboard illuminated by vibrant red and blue li…</a>, de Shixart1985 (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, Wikimedia Commons)</li><li><a href="https://www.rawpixel.com/image/6024169/photo-image-public-domain-waves-beach">Large waves crashing lighthouse</a> (CC0, rawpixel)</li><li><a href="https://commons.wikimedia.org/w/index.php?curid=75932740">Bamboo forest arashiyama</a>, de Helito (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, Wikimedia Commons)</li><li><a href="https://commons.wikimedia.org/wiki/File:Genkoan-Windows.jpg">Genkoan-Windows</a>, de Fg2 (domínio público, Wikimedia Commons)</li><li><a href="https://commons.wikimedia.org/w/index.php?curid=58758717">「富嶽三十六景 凱風快晴」</a>, de Katsushika Hokusai (CC0, Wikimedia Commons)</li><li><a href="https://commons.wikimedia.org/w/index.php?curid=14940088">Daruma Doll</a>, de Brücke-Osteuropa (CC0, Wikimedia Commons)</li><li><a href="https://commons.wikimedia.org/w/index.php?curid=40604675">Sleeping cat (8610440548)</a>, de Moyan Brenn from Italy (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, Wikimedia Commons)</li><li><a href="https://www.rawpixel.com/image/3296889/free-photo-image-waves-sea-adventure">black white photo ocean waves</a> (CC0, rawpixel)</li><li><a href="https://www.rawpixel.com/image/6022521/laptop-the-dark-free-public-domain-cc0-image">Laptop dark</a> (CC0, rawpixel)</li><li><a href="https://www.flickr.com/photos/71318001@N00/4981240522">Q-Connector for Puzzle Lovers</a>, de Borogove (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, Flickr)</li><li><a href="https://commons.wikimedia.org/wiki/File:2023_Z%C5%82%C4%85cze_zasilania_ATX.jpg">2023 Złącze zasilania ATX</a>, de Jacek Halicki (<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, Wikimedia Commons)</li><li><a href="https://stocksnap.io/photo/computer-ram-52KJ8KZGWY">Computer Ram</a>, de Charlie Belvin Designs (CC0, StockSnap)</li><li><a href="https://commons.wikimedia.org/w/index.php?curid=115326937">Cooler Master Hyper 212 EVO - CPU Cooler with 120mm PWM Fan (RR-212E-20PK-R2)</a>, de osman gucel (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, Wikimedia Commons)</li><li><a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/106247206">Be quiet! BQT L7-350W-1166</a>, de Raimond Spekking (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, Wikimedia Commons)</li><li><a href="https://commons.wikimedia.org/w/index.php?curid=19623983">Vertex 2 Solid State Drive by OCZ-top oblique PNr°0307</a>, de D-Kuru (<a href="https://creativecommons.org/licenses/by-sa/3.0/at/deed.en">CC BY-SA 3.0</a>, Wikimedia Commons)</li><li><a href="https://commons.wikimedia.org/w/index.php?curid=18779931">ASUS NVIDIA GeForce 210 silent graphics card with HDMI</a>, de Joydeep (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, Wikimedia Commons)</li><li><a href="https://commons.wikimedia.org/w/index.php?curid=45051418">CR2032 battery, KTS-2728</a>, de Raimond Spekking (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, Wikimedia Commons)</li><li><a href="https://stocksnap.io/photo/mac-apple-JMEFRNTQ1F">Mac Apple</a>, de Jess Watters (CC0, StockSnap)</li><li><a href="https://commons.wikimedia.org/w/index.php?curid=47215792">HDMI Cable</a>, de Kannan shanmugam,shanmugam studio, Kollam (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, Wikimedia Commons)</li><li><a href="https://commons.wikimedia.org/w/index.php?curid=2680198">La Fonera 29 rear antenna connector flat Ethernet cable</a>, de Didier Misson (<a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>, Wikimedia Commons)</li><li><a href="https://commons.wikimedia.org/w/index.php?curid=143899143">TP-Link Archer A6 Router (v4) - Back Side</a>, de Paowee (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, Wikimedia Commons)</li><li><a href="https://www.rawpixel.com/image/3295250/free-photo-image-creative-commons-cc0-computer">Close-up head open hard drive</a> (CC0, rawpixel)</li><li><a href="https://www.rawpixel.com/image/5963787/free-public-domain-cc0-photo">Untitled</a> (CC0, rawpixel)</li><li><a href="https://commons.wikimedia.org/w/index.php?curid=7119117">Webcam On Laptop</a>, de Sushiflinger (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, Wikimedia Commons)</li><li><a href="https://commons.wikimedia.org/w/index.php?curid=5159765">PC Mass storage device USB flash drives</a>, de user:健ちゃん (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, Wikimedia Commons)</li><li><a href="https://www.rawpixel.com/image/6033510/electrical-cable-free-public-domain-cc0-photo">Electrical cable</a> (CC0, rawpixel)</li></ul></details>
 </footer>
-<script src="dados.js?v=9"></script>
-<script src="app.js?v=9"></script>
+<script>traduz()</script>
+<script src="dados.js?v=10"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

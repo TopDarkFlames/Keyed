@@ -8,8 +8,8 @@ const enche=(q,x,y,w,h,ch,c)=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++)q.um(x+i,
 // peça maciça: borda escura da mesma espessura nos quatro lados, miolo em outro tom
 const bloco=(q,x,y,w,h,ch=' ',c='m',bc='k',b='#')=>{enche(q,x,y,w,h,b,bc);enche(q,x+2,y+1,w-4,h-2,ch,c)};
 // texto com a área de trás apagada
-const nota=(q,x,y,s,c='k')=>{q.limpa(x-1,y,s.length+2,1);q.p(x,y,s,c)};
-const notac=(q,cx,y,s,c)=>nota(q,R(cx-s.length/2),y,s,c);
+const nota=(q,x,y,s,c='k')=>{q.limpa(x-1,y,ASCII.larg(ASCII.tr(s))+2,1);q.p(x,y,s,c)};
+const notac=(q,cx,y,s,c)=>nota(q,R(cx-ASCII.larg(ASCII.tr(s))/2),y,s,c);
 const VIRA={'/':'\\','\\':'/','(':')',')':'(','<':'>','>':'<','[':']',']':'['};
 const espelho=s=>{const l=s.replace(/^\n/,'').split('\n'),w=Math.max(...l.map(a=>a.length));return l.map(a=>[...a.padEnd(w)].reverse().map(c=>VIRA[c]||c).join('')).join('\n')};
 const SETA={

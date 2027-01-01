@@ -4,6 +4,10 @@
 @font-face{font-family:"M PLUS 1 Code";font-weight:700;src:url(fontes/code-jp-700.woff2) format("woff2");font-display:swap;unicode-range:U+3000-9FFF}
 @font-face{font-family:"Shippori Mincho";font-weight:600;src:url(fontes/shippori.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Yuji Syuku";src:url(fontes/yuji.woff2) format("woff2");font-display:swap}
+/* letras do texto em japonês: o navegador só baixa se a página usar */
+@font-face{font-family:"Texto JA";font-weight:500;src:url(fontes/ja-500.woff2) format("woff2");font-display:swap;unicode-range:U+2010-2027,U+3000-9FFF,U+FF00-FFEF}
+@font-face{font-family:"Texto JA";font-weight:700;src:url(fontes/ja-700.woff2) format("woff2");font-display:swap;unicode-range:U+2010-2027,U+3000-9FFF,U+FF00-FFEF}
+@font-face{font-family:"Titulo JA";font-weight:600;src:url(fontes/ja-titulo.woff2) format("woff2");font-display:swap;unicode-range:U+2010-2027,U+3000-9FFF,U+FF00-FFEF}
 /* preto com letras claras e um vermelhão. .papel inverte: tinta sobre papel (--a-inv diz isso às fotos) */
 :root{--a-papel:#08080a;--a-tinta:#f1ebe1;--a-meio:#a9a39b;--a-fraco:#55535a;--a-sol:#e2391f;--a-flor:#e39bae;--a-folha:#9bb87e;--a-mar:#8fb0ea;--a-ouro:#e0b85f;--a-inv:0}
 .papel{--a-papel:#ece8df;--a-tinta:#17171a;--a-meio:#57545a;--a-fraco:#a29d95;--a-sol:#bb2c15;--a-flor:#b8677a;--a-folha:#45684f;--a-mar:#2450a0;--a-ouro:#85641f;--a-inv:1}

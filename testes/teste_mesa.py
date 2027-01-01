@@ -16,7 +16,7 @@ JS = """async({cena,passos,cliques,feito,sintoma})=>{
  return{R,i:FOTO.pc.i}}"""
 
 def filme(cena, passos, cliques=(), feito=False, sintoma=0):
-    c = base._nav.new_context(viewport={'width': 1440, 'height': 900})
+    c = base._nav.new_context(locale='pt-BR', viewport={'width': 1440, 'height': 900})
     try:
         g = c.new_page(); g.goto(f'http://localhost:{base._srv.server_port}/#sintomas')
         g.wait_for_function('()=>typeof FOTO!=="undefined"')

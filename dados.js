@@ -868,7 +868,7 @@ const PROBLEMAS = [
   "Troque a peça queimada antes de ligar.",
   "Leve à assistência se não achar a origem."
  ],
- "aviso": "Se houver fogo, não use água. Desligue o disjuntor e saia do local."
+ "aviso": "Se houver fogo, não use água. Saia do local e chame os bombeiros. Só desligue o disjuntor se der para chegar nele com segurança."
 },
 {
  "area": "hw",
@@ -1017,7 +1017,7 @@ const PROBLEMAS = [
   "Tire o carregador e tudo que estiver conectado.",
   "Segure o botão de ligar por 15 a 20 segundos e solte. Não apaga arquivos.",
   "Ligue só o carregador, espere alguns minutos e tente ligar.",
-  "Teste outro carregador original, da mesma voltagem e potência.",
+  "Teste outro carregador original, da mesma voltagem e com potência igual ou maior.",
   "Veja se há luz ao apertar Caps Lock. Se houver, o defeito pode ser só na tela."
  ]
 },
@@ -2414,7 +2414,7 @@ const PROBLEMAS = [
    "cmd": "ls",
    "serve": "lista discos e partições"
   },
-  "Teste cada uma até ver a pasta /boot/grub. O exemplo usa (hd0,gpt2).",
+  "Teste cada uma até ver a pasta /boot/grub. O exemplo usa (hd0,gpt2). Se só existir /grub, tire o /boot do próximo comando.",
   {
    "cmd": "set prefix=(hd0,gpt2)/boot/grub",
    "serve": "diz onde está o GRUB"
@@ -2877,7 +2877,7 @@ const PROBLEMAS = [
  "passos": [
   "Baixe a imagem ISO do site oficial e confira o código SHA256.",
   "Use um pendrive de 8 GB ou mais. Tudo nele será apagado.",
-  "Grave com Rufus ou balenaEtcher. Para Windows, use também a ferramenta oficial da Microsoft.",
+  "Para Linux, grave com Rufus ou balenaEtcher. Para Windows, use o Rufus ou a ferramenta oficial da Microsoft.",
   "Reinicie e abra o menu de inicialização (F12, F11, F9, Esc ou F2, conforme a marca)."
  ]
 },

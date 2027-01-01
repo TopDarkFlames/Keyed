@@ -4,7 +4,7 @@ const ASCII=(()=>{
 const RAMPA=' .:-=+*#%@',MADEIRA=' 一二三川木林森',DESENHOS={};
 // cores por papel: cada seção define estas variáveis no CSS, e o desenho acompanha o tema
 const COR={k:'--a-tinta',m:'--a-meio',f:'--a-fraco',a:'--a-sol',b:'--a-flor',v:'--a-folha',z:'--a-mar',o:'--a-ouro',p:'--a-papel'};
-const FONTE='"M PLUS 1 Code",ui-monospace,monospace',largo=s=>/[\u3000-\u30ff\u4e00-\u9fff\uff00-\uff60]/.test(s);
+const FONTE='"M PLUS 1 Code","Texto JA",ui-monospace,monospace',largo=s=>/[\u3000-\u30ff\u4e00-\u9fff\uff00-\uff60]/.test(s);
 const sorte=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const rascunho=document.createElement('canvas').getContext('2d',{willReadFrequently:true}),pincel={};
 // mede a cobertura de tinta do kanji em cada célula: vira uma grade de 0 a 1
@@ -12,6 +12,9 @@ function molde(ch,l){const k=ch+l;if(pincel[k])return pincel[k];const e=8,h=l*e*
  const g=rascunho;g.canvas.width=w;g.canvas.height=h;g.font=f;g.textAlign='center';g.textBaseline='middle';[...ch].forEach((c,i)=>g.fillText(c,h*(i+.5),h*.52));
  const d=g.getImageData(0,0,w,h).data,C=w/e,m=[];for(let y=0;y<l;y++)for(let x=0;x<C;x++){let s=0;for(let b=0;b<e*2;b++)for(let a=0;a<e;a++)s+=d[((y*e*2+b)*w+x*e+a)*4+3];m.push(s/(255*e*e*2))}
  return pincel[k]={m,C}}
+// troca os textos dos desenhos pelo idioma da página: a frase mais longa primeiro, só palavras inteiras
+const ARTE=typeof TR==='object'&&TR.arte,RE=ARTE&&new RegExp('(?<![\\p{L}])(?:'+Object.keys(ARTE).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\p{L}])','gu'),pronto=new Map;
+const tr=s=>{if(!ARTE)return s;let v=pronto.get(s);if(v===undefined)pronto.set(s,v=s.replace(RE,k=>ARTE[k]));return v},larg=s=>{let n=0;for(const c of s)n+=largo(c)?2:1;return n};
 class Grade{
  constructor(C,L){this.C=C;this.L=L;this.c=new Array(C*L);this.k=new Array(C*L);this.b=new Array(C*L);this.mx=this.my=-99;this.zera()}
  zera(){this.c.fill(' ');this.k.fill('k');this.b.fill('')}
@@ -20,8 +23,8 @@ class Grade{
   if(this.c[i]===''&&x)this.c[i-1]=' ';if(largo(this.c[i])&&!l)this.c[i+1]=' ';if(l&&largo(this.c[i+1]))this.c[i+2]=' ';
   this.c[i]=ch;this.k[i]=c;if(b!==undefined)this.b[i]=b;if(l){this.c[i+1]='';if(b!==undefined)this.b[i+1]=b}}
  // texto em linha. Espaço é transparente; "¬" apaga a célula
- p(x,y,s,c,b){for(const ch of String(s)){if(ch==='¬')this.um(x,y,' ',c,'');else if(ch!==' '||b)this.um(x,y,ch,c,b);x+=largo(ch)?2:1}}
- pc(cx,y,s,c,b){let n=0;for(const ch of String(s))n+=largo(ch)?2:1;this.p(Math.round(cx-n/2),y,s,c,b)}
+ p(x,y,s,c,b){for(const ch of tr(String(s))){if(ch==='¬')this.um(x,y,' ',c,'');else if(ch!==' '||b)this.um(x,y,ch,c,b);x+=largo(ch)?2:1}}
+ pc(cx,y,s,c,b){this.p(Math.round(cx-larg(tr(String(s)))/2),y,s,c,b)}
  // desenho de várias linhas. cores: texto do mesmo formato com a letra da cor em cada posição, ou um objeto {caractere:cor}
  d(x,y,s,c='k',cores){s.replace(/^\n/,'').split('\n').forEach((l,j)=>{let a=x;for(const ch of l){if(ch==='¬')this.um(a,y+j,' ',c,'');else if(ch!==' ')this.um(a,y+j,ch,(cores&&cores[ch])||c);a+=largo(ch)?2:1}})}
  limpa(x,y,w,h,b=''){for(let j=0;j<h;j++)for(let i=0;i<w;i++)this.um(x+i,y+j,' ','k',b)}
@@ -60,5 +63,5 @@ addEventListener('pointermove',e=>{for(const c of vis){if(!c._q)continue;const r
 const ligar=raiz=>raiz.querySelectorAll('canvas[data-arte]').forEach(c=>{if(c._ok)return;c._ok=1;medir(c);ro.observe(c);io.observe(c)});
 document.fonts?.load('500 16px "M PLUS 1 Code"','aア').then(todos);document.fonts?.addEventListener('loadingdone',todos);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',todos);
 new MutationObserver(todos).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-return{DESENHOS,RAMPA,MADEIRA,Grade,COR,ligar,pintar,medir,sorte,agora,quieto};
+return{tr,larg,DESENHOS,RAMPA,MADEIRA,Grade,COR,ligar,pintar,medir,sorte,agora,quieto};
 })();

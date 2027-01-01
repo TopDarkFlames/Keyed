@@ -4,7 +4,7 @@ from base import _nav, _srv, principal
 U = f'http://localhost:{_srv.server_port}/'
 
 def abre(hash='#sintomas', **kw):
-    c = _nav.new_context(viewport=kw.pop('tela', {'width': 1440, 'height': 900}), **kw); g = c.new_page(); g.erros = []
+    kw.setdefault('locale', 'pt-BR'); c = _nav.new_context(viewport=kw.pop('tela', {'width': 1440, 'height': 900}), **kw); g = c.new_page(); g.erros = []
     g.on('pageerror', lambda e: g.erros.append(str(e))); g.on('requestfailed', lambda r: g.erros.append('falhou ' + r.url))
     g.on('response', lambda r: r.status >= 400 and g.erros.append(f'{r.status} {r.url}'))
     g.goto(U + hash); g.wait_for_timeout(1500); return g
