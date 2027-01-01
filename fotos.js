@@ -50,7 +50,7 @@ const CENAS={
 
 // ---------- placa de vídeo ----------
 const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}',FS=`precision highp float;
-uniform sampler2D f,a;uniform vec2 R,C,m,N;uniform vec4 Z,V;uniform vec3 tinta,sol;uniform float t,e,inv,ef,hor,some,base,quad;
+uniform sampler2D f,a;uniform vec2 R,C,m,N;uniform vec4 Z,V;uniform vec3 tinta,sol;uniform float t,e,inv,ef,hor,some;uniform vec3 on;uniform vec2 par;
 float H(vec2 c){vec3 q=fract(vec3(c.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 void main(){
  vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y),c=floor(p/C),u=(c+.5)*C/R,v=u*Z.xy+Z.zw;float h=H(c),luz=0.;
@@ -59,6 +59,9 @@ void main(){
  if(ef==3.){v=(v-vec2(.45,.8))*(1.-.012*sin(t*1.4))+vec2(.45,.8);}
  if(ef==4.){v+=vec2(sin(v.y*26.+t*1.5),cos(v.x*22.+t*1.9))*.0045*smoothstep(.25,.9,v.y);}
  if(ef==5.){float b=(v.x+v.y*.45-fract(t*.09)*2.2+.35)*7.;luz=exp(-b*b)*.4;}
+ // relevo: o claro se mexe mais que o escuro, conforme o cursor. Onda do clique: anel que empurra as letras
+ if(par!=vec2(0.))v-=par*(dot(texture2D(f,clamp(v,0.,1.)).rgb,vec3(.3,.59,.11))-.35)*.05*Z.xy;
+ float anel=0.;if(on.z>=0.){vec2 w=(p-on.xy)/R.y;float r=length(w),k=(r-on.z*1.25)/.045;anel=exp(-k*k)*max(0.,1.-on.z/1.1);v-=w/max(r,.001)*anel*.035*Z.xy*vec2(R.y/R.x,1.);}
  vec4 T=texture2D(f,clamp(v,0.,1.));float fora=step(0.,v.x)*step(v.x,1.)*step(0.,v.y)*step(v.y,1.);
  float mx=max(T.r,max(T.g,T.b)),mn=min(T.r,min(T.g,T.b)),l=dot(T.rgb,vec3(.3,.59,.11)),vivo=step(.3,mx-mn);
  float verm=vivo*step(T.b+.16,T.r)*step(T.g+.16,T.r),azul=vivo*step(T.r+.2,T.b);
@@ -67,6 +70,7 @@ void main(){
  vec2 dm=(p-m)/R.y;float g=exp(-dot(dm,dm)*60.);l+=g*.3*smoothstep(.02,.2,l);
  float mask=fora*mix(1.,smoothstep(V.x,V.x+.34,u.x),step(0.,V.x))*smoothstep(0.,max(.001,V.y),u.y)*(1.-smoothstep(1.-max(.001,V.z),1.,u.y))*(1.-V.w*(1.-smoothstep(0.,.06,min(u.x,1.-u.x))));
  float d=(inv>.5?1.-l:l)*mask;
+ if(anel>.12){d=max(d,anel*.8*mask);verm=1.;azul=0.;}
  float q=floor(t*(3.+g*9.)+h*17.);
  if(h>e){d=0.;}else if(h>e-.12){d=H(c+q)*.9*mask;}
  d=clamp(d+(H(c+floor(t*2.+h*9.))-.5)*.05*step(.06,d),0.,1.);
@@ -108,25 +112,27 @@ function medir(c){const w=c.clientWidth,h=c.clientHeight;if(!w||!h||!c._i)return
  c._v=(cel&&c.dataset.vm||c.dataset.v||'-1,0,0,0').split(',').map(Number)}
 function quadro(c,t,e){ // a foto, ou a cena pintada por cima dela
  const d=c._d,[i]=c._i;if(c._s&&!d.pinta)return c._s;
- const s=c._s??=document.createElement('canvas'),w=d.tela?960:i.width,h=d.tela?Math.round(960*c.height/c.width):i.height;if(s.width!==w||s.height!==h){s.width=w;s.height=h;s._novo=1}
- const g=s.getContext('2d');g.globalAlpha=1;g.globalCompositeOperation='source-over';g.fillStyle=c._inv?'#fff':'#000';g.fillRect(0,0,w,h);d.pinta?d.pinta(g,w,h,t,e,c._i):g.drawImage(i,0,0,w,h);s._muda=!!d.pinta;return s}
+ const s=c._s??=document.createElement('canvas'),w=d.cel?Math.ceil(c.width/c._cw):d.tela?960:i.width,h=d.cel?Math.ceil(c.height/c._ch):d.tela?Math.round(960*c.height/c.width):i.height;if(s.width!==w||s.height!==h){s.width=w;s.height=h;s._novo=1}
+ const g=s.getContext('2d');g.globalAlpha=1;g.globalCompositeOperation='source-over';g.fillStyle=c._inv?'#fff':'#000';g.fillRect(0,0,w,h);d.pinta?d.pinta(g,w,h,t,e,c._i,c):g.drawImage(i,0,0,w,h);s._muda=!!d.pinta;return s}
 // a mesma conta do shader, célula por célula no processador, para navegador sem WebGL
 const acaso=(x,y)=>{let h=Math.imul(x|0,374761393)+Math.imul(y|0,668265263)|0;h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296},rampa=(a,b,x)=>{x=lim((x-a)/(b-a));return x*x*(3-2*x)};
 function semGL(c,s,t,e){const w=c.width,h=c.height,cw=c._cw,ch=c._ch,X=Math.ceil(w/cw),Y=Math.ceil(h/ch),[zx,zy,ox,oy]=c._z,[v0,v1,v2,v3]=c._v,d=c._d,[n0,n1]=d.n||[.05,.9],ef=d.ef||0,inv=c._inv,some=c._some??-1,ap=d.ja?2:e/.9*1.15,M=rolo(cw,ch,d.mata?1:0),L=cw*NC;
  const a=c._a??=document.createElement('canvas');if(a.width!==X||a.height!==Y){a.width=X;a.height=Y}const ag=a.getContext('2d',{willReadFrequently:true});ag.clearRect(0,0,X,Y);ag.drawImage(s,ox*s.width,oy*s.height,zx*s.width*X*cw/w,zy*s.height*Y*ch/h,0,0,X,Y);
  const A=ag.getImageData(0,0,X,Y).data;if(c._o?.width!==w||c._o.height!==h)c._o=c._g.createImageData(w,h);const O=new Uint32Array(c._o.data.buffer);O.fill(0);
- const cor=k=>Math.round(k[2]*255)<<16|Math.round(k[1]*255)<<8|Math.round(k[0]*255),CT=cor(c._k),CS=cor(c._sol),CA=cor([.36,.52,1]),r=c._r;
+ const cor=k=>Math.round(k[2]*255)<<16|Math.round(k[1]*255)<<8|Math.round(k[0]*255),CT=cor(c._k),CS=cor(c._sol),CA=cor([.36,.52,1]),r=c._r,on=ondaDe(c),[px,py]=c._p||[0,0];
  for(let y=0;y<Y;y++)for(let x=0;x<X;x++){const ux=(x+.5)*cw/w,uy=(y+.5)*ch/h,vx=ux*zx+ox,vy=uy*zy+oy,H=acaso(x,y);let dx=0,dy=0,luz=0;
   if(ef===1){const k=Math.max(0,vy-d.hor);dx=Math.sin(vy*120-t*1.7)*.05*k+Math.sin(vy*47+t*.9)*.03*k}
   else if(ef===2)dx=(Math.sin(t*.55+vx*4)*.6+Math.sin(t*1.3+vx*13+vy*3)*.25)*.02*(1-vy);
   else if(ef===3){const k=-.012*Math.sin(t*1.4);dx=(vx-.45)*k;dy=(vy-.8)*k}
   else if(ef===4){const k=.0045*rampa(.25,.9,vy);dx=Math.sin(vy*26+t*1.5)*k;dy=Math.cos(vx*22+t*1.9)*k}
   else if(ef===5){const b=(vx+vy*.45-t*.09%1*2.2+.35)*7;luz=Math.exp(-b*b)*.4}
-  const i=(lim(Math.round(y+dy/zy*Y),0,Y-1)*X+lim(Math.round(x+dx/zx*X),0,X-1))*4,R=A[i]/255,G=A[i+1]/255,B=A[i+2]/255,mx=Math.max(R,G,B),vivo=mx-Math.min(R,G,B)>=.3,verm=vivo&&R>=B+.16&&R>=G+.16,azul=vivo&&B>=R+.2;
-  let l=lim((R*.3+G*.59+B*.11-n0)/(n1-n0));if(verm)l=lim(mx*.95);else if(azul)l=l*.25+mx*.7125;l+=luz*rampa(.05,.3,l);
+  const P0=(y*X+x)*4;if(px||py){const k=((A[P0]*.3+A[P0+1]*.59+A[P0+2]*.11)/255-.35)*.05;dx-=px*k*zx;dy-=py*k*zy}
+  let anel=0;if(on){const a=((x+.5)*cw-on[0]*w)/h,b=((y+.5)*ch-on[1]*h)/h,r=Math.hypot(a,b),k=(r-on[2]*1.25)/.045;if(k*k<6){anel=Math.exp(-k*k)*Math.max(0,1-on[2]/1.1);dx-=a/r*anel*.035*zx*h/w;dy-=b/r*anel*.035*zy}}
+  const i=(lim(Math.round(y+dy/zy*Y),0,Y-1)*X+lim(Math.round(x+dx/zx*X),0,X-1))*4,R=A[i]/255,G=A[i+1]/255,B=A[i+2]/255,mx=Math.max(R,G,B),vivo=mx-Math.min(R,G,B)>=.3,quente=anel>.12,verm=quente||vivo&&R>=B+.16&&R>=G+.16,azul=!quente&&vivo&&B>=R+.2;
+  let l=lim((R*.3+G*.59+B*.11-n0)/(n1-n0));if(verm&&vivo)l=lim(mx*.95);else if(azul)l=l*.25+mx*.7125;l+=luz*rampa(.05,.3,l);
   let g=0;if(r){const a=((x+.5)*cw-r[0]*w)/h,b=((y+.5)*ch-r[1]*h)/h;g=Math.exp(-(a*a+b*b)*60);l+=g*.3*rampa(.02,.2,l)}
   const mask=(A[i+3]>127)*(v0>=0?rampa(v0,v0+.34,ux):1)*rampa(0,Math.max(.001,v1),uy)*(1-rampa(1-Math.max(.001,v2),1,uy))*(1-v3*(1-rampa(0,.06,Math.min(ux,1-ux)))),q=Math.floor(t*(3+g*9)+H*17);
-  let D=(inv?1-l:l)*mask;if(H>ap)D=0;else if(H>ap-.12)D=acaso(x+q,y+q)*.9*mask;if(D>=.06)D+=(acaso(x+Math.floor(t*2+H*9),y)-.5)*.05;D=lim(D);
+  let D=Math.max((inv?1-l:l)*mask,quente?anel*.8*mask:0);if(H>ap)D=0;else if(H>ap-.12)D=acaso(x+q,y+q)*.9*mask;if(D>=.06)D+=(acaso(x+Math.floor(t*2+H*9),y)-.5)*.05;D=lim(D);
   const col=Math.round(D*47);let al=inv?.5+.5*D:.34+.66*D,fundo=0;if(verm)al=Math.max(.8,D);
   if(some>=0){const f=acaso(x+911,y+353);if(f>=some)fundo=1;else if(f<some-.16)continue}
   if(!col&&!fundo)continue;const C=verm?CS:azul?CA:CT,lin=acaso(x+q,y+77)>=.5?ch:0,xf=Math.min(cw,w-x*cw),yf=Math.min(ch,h-y*ch);
@@ -142,11 +148,14 @@ function pintar(c,t){if(!c._i||!c.width||!c._z)return;if(!gl&&!ruim)iniciaGL();c
  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,rolo(c._cw,c._ch,d.mata?1:0));
  gl.uniform1i(U.f,0);gl.uniform1i(U.a,1);gl.uniform2f(U.R,w,h);gl.uniform2f(U.C,c._cw,c._ch);gl.uniform4f(U.Z,...c._z);gl.uniform4f(U.V,...c._v);gl.uniform2f(U.N,...(d.n||[.05,.9]));gl.uniform3f(U.tinta,...c._k);gl.uniform3f(U.sol,...c._sol);
  gl.uniform1f(U.t,quieto.matches?2:t%600);gl.uniform1f(U.e,d.ja?2:e/.9*1.15);gl.uniform1f(U.inv,c._inv);gl.uniform1f(U.ef,d.ef||0);gl.uniform1f(U.hor,d.hor||0);gl.uniform1f(U.some,c._some??-1);
- const r=c._r;gl.uniform2f(U.m,r?r[0]*w:-9e3,r?r[1]*h:-9e3);
+ const r=c._r;const on=ondaDe(c);gl.uniform3f(U.on,...(on?[on[0]*w,on[1]*h,on[2]]:[0,0,-1]));gl.uniform2f(U.par,...(c._p||[0,0]));gl.uniform2f(U.m,r&&!d.liso?r[0]*w:-9e3,r?r[1]*h:-9e3);
  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,3);g.clearRect(0,0,w,h);g.drawImage(lona,0,lona.height-h,w,h,0,0,w,h)}
 const io=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){vis.add(x.target);pintar(x.target,agora())}else vis.delete(x.target)}),{rootMargin:'40px'});
 const ro=new ResizeObserver(l=>l.forEach(x=>{medir(x.target);if(vis.has(x.target))pintar(x.target,agora())}));
-let ult=0;function passo(ms){requestAnimationFrame(passo);if(quieto.matches||fixo!==null||ms-ult<(ruim?110:48)||document.documentElement.classList.contains('entrando'))return;ult=ms;const t=agora();for(const c of vis)c.isConnected?pintar(c,t):solta(c)}
+let ult=0;function passo(ms){requestAnimationFrame(passo);const rapido=!ruim&&[...vis].some(c=>c._d?.cel||c._on);if(quieto.matches||fixo!==null||ms-ult<(ruim?100:rapido?30:48)||document.documentElement.classList.contains('entrando'))return;ult=ms;const t=agora();for(const c of vis){if(!c.isConnected){solta(c);continue}if(c._d&&!c._d.liso){const a=c._r&&Math.abs(c._r[0]-.5)<1.5&&Math.abs(c._r[1]-.5)<1.5?[c._r[0]-.5,c._r[1]-.5]:[0,0],p=c._p??=[0,0];for(const i of[0,1]){p[i]+=(a[i]-p[i])*.14;if(Math.abs(p[i])<.002)p[i]=0}}pintar(c,t)}}
+// clique em qualquer ponto: uma onda atravessa as fotos que estão na tela
+const onda=(x,y)=>{if(quieto.matches)return;for(const c of vis){const r=c.getBoundingClientRect();c._on=[(x-r.left)/r.width,(y-r.top)/r.height,agora()]}},ondaDe=c=>{if(!c._on)return null;const e=agora()-c._on[2];return e<1.1?[c._on[0],c._on[1],e]:c._on=null};
+addEventListener('click',e=>{if(e.detail)onda(e.clientX,e.clientY)});
 const solta=c=>{vis.delete(c);io.unobserve(c);ro.unobserve(c);const x=c._s&&cacheTex.get(c._s);if(x&&gl){gl.deleteTexture(x);cacheTex.delete(c._s)}};
 requestAnimationFrame(passo);
 addEventListener('pointermove',e=>{for(const c of vis){const r=c.getBoundingClientRect();c._r=[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]}},{passive:true});
@@ -154,5 +163,5 @@ const ligar=raiz=>raiz.querySelectorAll('canvas[data-foto]').forEach(c=>{if(c._f
 const troca=(c,n)=>{if(c.dataset.foto===n)return;c.dataset.foto=n;prepara(c)};
 document.fonts?.ready.then(()=>Promise.all([document.fonts.load('700 16px "M PLUS 1 Code"','aM'),document.fonts.load('500 16px "M PLUS 1 Code"','木'),document.fonts.load('600 90px "Shippori Mincho"','K')])).then(()=>{if(gl)for(const k in rolos){gl.deleteTexture(rolos[k]);delete rolos[k]}for(const c of vis)pintar(c,agora())});
 const sintoma=i=>{pc.i=i;pc.t0=fixo===null?agora():0;const c=document.querySelector('[data-foto=bancada]');if(c&&quieto.matches)pintar(c,pc.t0)};
-return{LEG,CENAS,ligar,troca,sintoma,pintar,medir,prepara,foto,agora,quieto,pc,lim,fase,para,cai,dizer,disco,feito:false};
+return{onda,LEG,CENAS,ligar,troca,sintoma,pintar,medir,prepara,foto,agora,quieto,pc,lim,fase,para,cai,dizer,disco,feito:false};
 })();
