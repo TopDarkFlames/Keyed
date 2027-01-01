@@ -1,0 +1,9 @@
+@font-face{font-family:"M PLUS 1 Code";font-weight:500;src:url(fontes/code-500.woff2) format("woff2");font-display:swap;unicode-range:U+0-2FFF}
+@font-face{font-family:"M PLUS 1 Code";font-weight:500;src:url(fontes/code-jp-500.woff2) format("woff2");font-display:swap;unicode-range:U+3000-9FFF}
+@font-face{font-family:"M PLUS 1 Code";font-weight:700;src:url(fontes/code-700.woff2) format("woff2");font-display:swap;unicode-range:U+0-2FFF}
+@font-face{font-family:"M PLUS 1 Code";font-weight:700;src:url(fontes/code-jp-700.woff2) format("woff2");font-display:swap;unicode-range:U+3000-9FFF}
+@font-face{font-family:"Shippori Mincho";font-weight:600;src:url(fontes/shippori.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Yuji Syuku";src:url(fontes/yuji.woff2) format("woff2");font-display:swap}
+/* cores dos desenhos ASCII: papel e tinta, com uma cor forte. .noite troca para a versão escura */
+:root{--a-papel:#f4f4f1;--a-tinta:#23252b;--a-meio:#61656d;--a-fraco:#a9adb3;--a-sol:#c8321f;--a-flor:#d98a9c;--a-folha:#4f7564;--a-mar:#2f5aa8;--a-ouro:#a07a2c}
+.noite{--a-papel:#17181d;--a-tinta:#f1ebe1;--a-meio:#a9a39b;--a-fraco:#5d5b63;--a-sol:#f0654a;--a-flor:#e39bae;--a-folha:#9bb87e;--a-mar:#8fb0ea;--a-ouro:#e0b85f}

@@ -3,62 +3,72 @@
 <head>
 <meta charset="utf-8">
 <title>Keyed: conserte seu PC</title>
-<meta name="claude:search" content="Guia gratuito em português para resolver problemas de PC, notebook, Windows, Linux, rede e impressora. A pessoa busca o sintoma ou abre uma gaveta da bancada, vê o PC encenar o defeito e segue passos marcáveis, com desenhos animados e comandos explicados. Tudo em pixel art animado, tipo jogo 16 bits. Manual de manutenção, solução de problemas, suporte técnico.">
+<meta name="claude:search" content="Guia gratuito em português para resolver problemas de PC, notebook, Windows, Linux, rede e impressora. A pessoa busca o sintoma ou abre uma gaveta do armário, vê o PC encenar o defeito e segue passos marcáveis, com desenhos animados e comandos explicados. Visual de oficina japonesa feito só de caracteres (arte ASCII animada). Manual de manutenção, solução de problemas, suporte técnico.">
 <meta name="description" content="Guia gratuito para resolver problemas de PC, notebook, Windows, Linux, rede e impressora, com passos curtos e ilustrados.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>document.documentElement.classList.add('js')</script>
-<link rel="preload" href="fontes/jersey-10.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fontes/jersey-20.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=4">
+<link rel="preload" href="fontes/code-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/shippori.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23c8321f' d='M0 0h32v32H0z'/%3E%3Cpath stroke='%23f4f4f1' stroke-width='3' d='M7 11l18-2M6 19l20-2M14 4l4 24'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fontes.css?v=5">
+<link rel="stylesheet" href="estilo.css?v=5">
 </head>
 <body>
-<script src="arte.js?v=3"></script>
-<script src="entrada.js?v=3"></script>
-<header class="barra"><a class="marca" href="#inicio">Keyed</a>
+<script src="ascii.js?v=5"></script>
+<script src="cenas.js?v=5"></script>
+<script src="areas.js?v=5"></script>
+<script src="desenhos.js?v=5"></script>
+<script src="telas.js?v=5"></script>
+<script src="entrada.js?v=5"></script>
+<header class="barra"><a class="marca" href="#inicio"><span class="selo" lang="ja" aria-hidden="true">キード</span>Keyed</a>
  <nav aria-label="Principal"><a href="#sintomas">Sintomas</a><a href="#lista">Problemas</a><a href="#antes">Segurança</a><a href="#duvidas">Dúvidas</a></nav>
  <a class="port" href="https://topdarkflames.github.io/">Meu portfólio</a></header>
 
 <main id="casa">
- <section class="hero" id="inicio">
-  <canvas data-cena="bancada" role="img" aria-label="Bancada de oficina em pixel art, com um PC aberto e um monitor que mostram o sintoma escolhido"></canvas>
-  <div class="hero-t">
-   <h1>Conserte seu PC<br> pelo sintoma</h1>
-   <p class="lead">Guia gratuito com 136 problemas de computador, notebook, Windows, Linux, rede e impressora, resolvidos em passos curtos e desenhados.</p>
-   <form class="busca" role="search"><label class="so" for="q">O que está acontecendo?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: tela azul"><button class="bt">Buscar</button><div id="sug" hidden></div></form>
+ <section class="abre" id="inicio">
+  <h1>Conserte seu PC<br> pelo sintoma</h1>
+  <div class="abre-b">
+   <p class="lead">Guia gratuito com 136 problemas de PC, notebook, Windows, Linux, rede e impressora, resolvidos em passos curtos.</p>
+   <form class="busca" role="search"><label class="so" for="q">O que está acontecendo?</label><span aria-hidden="true">&gt;</span><input id="q" type="search" autocomplete="off" placeholder="tela azul_"><button class="bt">Buscar</button><div id="sug" hidden></div></form>
   </div>
  </section>
 
+ <section class="res" id="resultados" hidden></section>
+
  <section class="tri" id="sintomas">
-  <h2>O que acontece ao&nbsp;ligar?</h2>
-  <p class="tri-p">Abra a gaveta que parece com o seu caso. O PC da bancada mostra o defeito.</p>
-  <div class="plug" id="pinos" role="group" aria-label="O que acontece ao ligar"></div>
+  <div class="tri-t"><h2>O que acontece ao&nbsp;ligar?</h2><p>Abra a gaveta do seu caso. O PC mostra o defeito.</p><b class="kj" lang="ja" aria-hidden="true">症状</b></div>
+  <canvas data-cena="bancada" data-fs="15" data-fsm="10" role="img" aria-label="Oficina japonesa desenhada com letras, com um PC aberto e um monitor que mostram o sintoma escolhido"></canvas>
+  <div class="tansu" id="pinos" role="group" aria-label="O que acontece ao ligar"></div>
   <div class="placa" id="placa" aria-live="polite"></div>
  </section>
 
- <section class="res" id="resultados" hidden></section>
  <div id="lista"></div>
 
  <section class="como">
+  <b class="kj" lang="ja" aria-hidden="true">順番</b>
   <h2 data-r>Um teste por&nbsp;vez</h2>
   <p class="lead" data-r style="--i:1">Trocar peça no palpite custa caro. Cada página vai do teste mais fácil e barato ao mais trabalhoso, e você marca o que já fez.</p>
-  <canvas class="cena" data-cena="passos" role="img" aria-label="Um monte de peças passa por um aparelho de teste até sobrar uma só, com um visto"></canvas>
-  <div class="tres"><div data-r><h3>Sintoma</h3><p>Muitas causas possíveis, todas misturadas. Você só sabe o que está vendo.</p></div><div data-r style="--i:1"><h3>Teste</h3><p>Uma verificação de cada vez, na ordem. Cada resultado elimina uma parte.</p></div><div data-r style="--i:2"><h3>Causa</h3><p>Sobra uma resposta clara: o que ajustar, reinstalar ou trocar.</p></div></div>
+  <canvas data-cena="passos" data-fs="15" data-fsm="10" role="img" aria-label="Um monte de peças passa por testes até sobrar uma só"></canvas>
+  <div class="funil"><div data-r><pre aria-hidden="true">[?][?][?][?]
+[?][?][?][?]
+[?][?][?][?]</pre><h3>Sintoma</h3><p>Muitas causas possíveis, todas misturadas. Você só sabe o que está vendo.</p></div><div data-r style="--i:1"><pre aria-hidden="true">[x][x][?][x]
+[x][?][x][x]</pre><h3>Teste</h3><p>Uma verificação de cada vez, na ordem. Cada resultado elimina uma parte.</p></div><div data-r style="--i:2"><pre aria-hidden="true">[!]</pre><h3>Causa</h3><p>Sobra uma resposta clara: o que ajustar, reinstalar ou trocar.</p></div></div>
  </section>
 
  <section class="antes" id="antes">
-  <canvas class="quadro" data-cena="antes" data-px="5" role="img" aria-label="Técnica encosta no metal de um PC com o cabo fora da tomada" data-r></canvas>
-  <h2 data-r>Antes de abrir o&nbsp;PC</h2>
+  <div class="antes-t"><b class="kj" lang="ja" aria-hidden="true">安全</b><h2 data-r>Antes de abrir o&nbsp;PC</h2>
   <ul data-r style="--i:1"><li><b>Copie seus arquivos.</b> Faça isso antes de qualquer reparo, mesmo os simples.</li><li><b>Tire da tomada.</b> Depois, segure o botão de ligar por 10 segundos.</li><li><b>Encoste no metal do gabinete.</b> Isso descarrega a eletricidade estática do corpo.</li><li><b>Nunca abra a fonte.</b> Ela guarda carga mesmo desligada.</li><li><b>Pare se houver fumaça, choque ou bateria inchada.</b> Procure uma assistência.</li></ul>
-  <a class="bt" href="#montagem-segura" data-r style="--i:2">Ver o passo a passo</a>
+  <a class="bt" href="#montagem-segura" data-r style="--i:2">Ver o passo a passo</a></div>
+  <canvas data-cena="antes" data-fs="15" data-fsm="10" role="img" aria-label="Mão encosta no metal de um PC com o cabo fora da tomada"></canvas>
  </section>
 
  <section class="duv" id="duvidas">
-  <div class="duv-l"><h2 data-r>Dúvidas comuns</h2><canvas class="quadro" data-cena="retrato" data-px="6" role="img" aria-label="Retrato da técnica, de óculos e avental" data-r style="--i:1"></canvas></div>
+  <h2 data-r>Dúvidas comuns</h2><b class="kj" lang="ja" aria-hidden="true">質問</b>
+  <canvas data-cena="retrato" data-fs="15" data-fsm="10" role="img" aria-label="A mestra da oficina, que responde às dúvidas"></canvas>
   <div class="duv-r">
    <details name="d" open><summary>De onde vêm as soluções?</summary><p id="origem"></p></details>
    <details name="d"><summary>Preciso entender de informática?</summary><p>Não. Os passos começam pelo que não exige abrir nada: cabo, tomada, reiniciar. Quando é preciso abrir o PC, há um desenho da ação.</p></details>
    <details name="d"><summary>Posso copiar os comandos?</summary><p>Sim, e cada um diz para que serve. Leia essa linha antes. Se o comando tem uma letra de disco ou nome de exemplo, troque pelo seu.</p></details>
-   <details name="d"><summary>Vou perder meus arquivos?</summary><p>A maioria dos passos não mexe neles. Os que podem apagar algo trazem um aviso em amarelo no começo da página. Mesmo assim, faça uma cópia antes.</p></details>
+   <details name="d"><summary>Vou perder meus arquivos?</summary><p>A maioria dos passos não mexe neles. Os que podem apagar algo trazem um aviso de atenção no começo da página. Mesmo assim, faça uma cópia antes.</p></details>
    <details name="d"><summary>Serve para qualquer marca?</summary><p>Sim para a lógica dos testes. Teclas, menus e pinos mudam entre marcas, por isso alguns passos pedem para olhar o manual do seu modelo.</p></details>
    <details name="d"><summary>E se nada resolver?</summary><p>Leve à assistência a lista do que você já testou. Isso evita pagar por um diagnóstico que já está meio feito.</p></details>
   </div>
@@ -66,12 +76,13 @@
 </main>
 <main id="det" tabindex="-1" hidden></main>
 
-<footer>
- <a class="nome" href="#inicio" aria-label="Keyed, voltar ao início"><canvas data-cena="nome" data-px="4"></canvas></a>
- <div class="pe"><nav aria-label="Áreas" id="pe-areas"></nav>
- <div><p>Feito por <a href="https://topdarkflames.github.io/">TopDarkFlames</a>. Pixel art própria, desenhada em código. <button type="button" id="rever">Rever a entrada</button></p><p class="cred">Código aberto sob a <a href="https://opensource.org/license/mit">licença MIT</a>. Site independente, sem ligação com as marcas citadas.</p><p class="cred">Letras: Jersey, VT323 e Tiny5, sob a <a href="https://openfontlicense.org">licença OFL</a>.</p></div></div>
+<footer class="noite">
+ <a class="nome" href="#inicio" aria-label="Keyed, voltar ao início"><canvas data-cena="nome" data-fs="15" data-fsm="10"></canvas></a>
+ <div class="pe"><div class="pe-i"><b class="kj" lang="ja" aria-hidden="true">木組み</b><p class="lead">Keyed é o conector que só entra de um jeito. Como nos encaixes de madeira do Japão, o conserto certo também.</p></div>
+ <nav aria-label="Áreas" id="pe-areas"></nav>
+ <div class="cred"><p>Feito por <a href="https://topdarkflames.github.io/">TopDarkFlames</a>. Arte em ASCII própria, desenhada em código. <button type="button" id="rever">Rever a entrada</button></p><p>Código aberto sob a <a href="https://opensource.org/license/mit">licença MIT</a>. Site independente, sem ligação com as marcas citadas.</p><p>Letras: M PLUS 1 Code, Shippori Mincho e Yuji Syuku, sob a <a href="https://openfontlicense.org">licença OFL</a>.</p></div></div>
 </footer>
-<script src="dados.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="dados.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
